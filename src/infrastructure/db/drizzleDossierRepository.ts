@@ -1,18 +1,16 @@
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, count, desc, eq, inArray } from "drizzle-orm";
+import { LibraryVersionNotInSandboxError } from "@/application/errors";
 import type { DossierRepository, DossierSummary } from "@/application/ports";
-import type { ApplicationType, Format, NewDossierInputs, TargetAuthority } from "@/domain/dossier";
+import { emptyDocumentCountByStatus } from "@/domain/document";
+import type { NewDossierInputs } from "@/domain/dossier";
+import { asDossierId, type DossierId, type SandboxId, type SectionKey } from "@/domain/ids";
 import type { PlannedDocument, TemplateStructurePlan } from "@/domain/templateStructure/plan";
-import type { Database } from "./client";
+import type { Database, Transaction } from "./client";
 import { documents, dossiers, libraryDocumentVersions, sections } from "./schema";
 
 type DocumentRow = typeof documents.$inferInsert;
 
-function documentRow(
-  sandboxId: string,
-  sectionId: string,
-  position: number,
-  document: PlannedDocument,
-): DocumentRow {
+function documentRow(sandboxId: SandboxId, sectionId: string, position: number, document: PlannedDocument): DocumentRow {
   const base = {
     id: crypto.randomUUID(),
     sandboxId,
@@ -23,16 +21,20 @@ function documentRow(
   };
   switch (document.kind) {
     case "draft":
-      return { ...base, kind: "draft", draftContent: document.content };
+      return { ...base, kind: document.kind, draftContent: document.content };
     case "library_link":
-      return { ...base, kind: "library_link", libraryDocumentVersionId: document.libraryDocumentVersionId };
+      return { ...base, kind: document.kind, libraryDocumentVersionId: document.libraryDocumentVersionId };
   }
 }
 
 export class DrizzleDossierRepository implements DossierRepository {
   constructor(private readonly db: Database) {}
 
-  async create(sandboxId: string, inputs: NewDossierInputs, plan: TemplateStructurePlan): Promise<{ dossierId: string }> {
+  async create(
+    sandboxId: SandboxId,
+    inputs: NewDossierInputs,
+    plan: TemplateStructurePlan,
+  ): Promise<{ dossierId: DossierId }> {
     return this.db.transaction(async (tx) => {
       await this.assertLibraryVersionsBelongToSandbox(tx, sandboxId, plan);
 
@@ -53,7 +55,7 @@ export class DrizzleDossierRepository implements DossierRepository {
         .returning({ id: dossiers.id });
 
       const sectionIds = new Map(plan.sections.map((section) => [section.key, crypto.randomUUID()]));
-      const idFor = (key: string) => {
+      const idFor = (key: SectionKey) => {
         const id = sectionIds.get(key);
         if (!id) throw new Error(`Plan references unknown Section key ${key}`);
         return id;
@@ -77,62 +79,49 @@ export class DrizzleDossierRepository implements DossierRepository {
       );
       if (documentRows.length > 0) await tx.insert(documents).values(documentRows);
 
-      return { dossierId: dossier.id };
+      return { dossierId: asDossierId(dossier.id) };
     });
   }
 
-  async listSummaries(sandboxId: string): Promise<DossierSummary[]> {
-    const sectionCount = this.db
-      .select({ dossierId: sections.dossierId, count: sql<number>`count(*)::int`.as("section_count") })
-      .from(sections)
-      .where(eq(sections.sandboxId, sandboxId))
-      .groupBy(sections.dossierId)
-      .as("section_counts");
+  async listSummaries(sandboxId: SandboxId): Promise<DossierSummary[]> {
+    const [dossierRows, sectionCounts, statusCounts] = await Promise.all([
+      this.db.select().from(dossiers).where(eq(dossiers.sandboxId, sandboxId)).orderBy(desc(dossiers.createdAt)),
+      this.db
+        .select({ dossierId: sections.dossierId, count: count() })
+        .from(sections)
+        .where(eq(sections.sandboxId, sandboxId))
+        .groupBy(sections.dossierId),
+      this.db
+        .select({ dossierId: sections.dossierId, status: documents.status, count: count() })
+        .from(documents)
+        .innerJoin(sections, eq(documents.sectionId, sections.id))
+        .where(and(eq(documents.sandboxId, sandboxId), eq(sections.sandboxId, sandboxId)))
+        .groupBy(sections.dossierId, documents.status),
+    ]);
 
-    const documentCount = this.db
-      .select({
-        dossierId: sections.dossierId,
-        total: sql<number>`count(*)::int`.as("document_total"),
-        drafted: sql<number>`(count(*) filter (where ${documents.status} <> 'empty'))::int`.as("document_drafted"),
-      })
-      .from(documents)
-      .innerJoin(sections, eq(documents.sectionId, sections.id))
-      .where(eq(documents.sandboxId, sandboxId))
-      .groupBy(sections.dossierId)
-      .as("document_counts");
-
-    const rows = await this.db
-      .select({
-        dossier: dossiers,
-        sectionCount: sectionCount.count,
-        documentCount: documentCount.total,
-        draftedDocumentCount: documentCount.drafted,
-      })
-      .from(dossiers)
-      .leftJoin(sectionCount, eq(sectionCount.dossierId, dossiers.id))
-      .leftJoin(documentCount, eq(documentCount.dossierId, dossiers.id))
-      .where(eq(dossiers.sandboxId, sandboxId))
-      .orderBy(desc(dossiers.createdAt));
-
-    return rows.map(({ dossier, sectionCount, documentCount, draftedDocumentCount }) => ({
-      id: dossier.id,
-      productName: dossier.productName,
-      dosageForm: dossier.dosageForm,
-      strengths: dossier.strengths,
-      targetAuthority: dossier.targetAuthority as TargetAuthority,
-      applicationType: dossier.applicationType as ApplicationType,
-      format: dossier.format as Format,
-      sectionCount: sectionCount ?? 0,
-      documentCount: documentCount ?? 0,
-      draftedDocumentCount: draftedDocumentCount ?? 0,
-      createdAt: dossier.createdAt,
-    }));
+    const sectionCountByDossier = new Map(sectionCounts.map((row) => [row.dossierId, row.count]));
+    return dossierRows.map((dossier) => {
+      const documentCountByStatus = emptyDocumentCountByStatus();
+      for (const row of statusCounts) if (row.dossierId === dossier.id) documentCountByStatus[row.status] = row.count;
+      return {
+        id: asDossierId(dossier.id),
+        productName: dossier.productName,
+        dosageForm: dossier.dosageForm,
+        strengths: dossier.strengths,
+        targetAuthority: dossier.targetAuthority,
+        applicationType: dossier.applicationType,
+        format: dossier.format,
+        sectionCount: sectionCountByDossier.get(dossier.id) ?? 0,
+        documentCountByStatus,
+        createdAt: dossier.createdAt,
+      };
+    });
   }
 
   /** A Dossier may only link Library Documents from its own sandbox. */
   private async assertLibraryVersionsBelongToSandbox(
-    tx: Parameters<Parameters<Database["transaction"]>[0]>[0],
-    sandboxId: string,
+    tx: Transaction,
+    sandboxId: SandboxId,
     plan: TemplateStructurePlan,
   ): Promise<void> {
     const versionIds = [
@@ -149,8 +138,8 @@ export class DrizzleDossierRepository implements DossierRepository {
       .select({ id: libraryDocumentVersions.id })
       .from(libraryDocumentVersions)
       .where(and(eq(libraryDocumentVersions.sandboxId, sandboxId), inArray(libraryDocumentVersions.id, versionIds)));
-    if (found.length !== versionIds.length) {
-      throw new Error("Plan links Library Document versions that are not in this sandbox");
-    }
+    const foundIds = new Set(found.map((row) => row.id));
+    const missing = versionIds.filter((id) => !foundIds.has(id));
+    if (missing.length > 0) throw new LibraryVersionNotInSandboxError(missing);
   }
 }

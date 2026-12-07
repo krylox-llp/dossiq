@@ -7,8 +7,8 @@ import {
   SESSION_COOKIE_OPTIONS,
   isCorrectPasscode,
   issueAccessToken,
-  safeRedirectPath,
 } from "@/infrastructure/session/demoSession";
+import { safeRedirectPath } from "@/infrastructure/session/safeRedirectPath";
 
 export interface PasscodeFormState {
   readonly error: string | null;

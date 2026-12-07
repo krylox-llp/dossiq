@@ -1,5 +1,5 @@
 import { degrees, PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import type { DemoCertificate, DemoCertificateRenderer } from "@/application/ports";
+import type { DemoCertificate, DemoCertificateRenderer } from "@/application/demo/ports";
 
 const A4: [number, number] = [595.28, 841.89];
 const MARGIN = 64;

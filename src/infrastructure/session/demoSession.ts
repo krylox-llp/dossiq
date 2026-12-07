@@ -1,3 +1,5 @@
+import { sessionEnv, type SessionEnv } from "../config/sessionEnv";
+import { asSandboxId, type SandboxId } from "@/domain/ids";
 import { secretsMatch, sign, unsign } from "./signedValue";
 
 /**
@@ -20,47 +22,34 @@ export const SESSION_COOKIE_OPTIONS = {
   maxAge: 60 * 60 * 24 * 30,
 };
 
-interface SessionConfig {
-  readonly secret: string;
-  readonly passcode: string;
-}
-
-function sessionConfig(): SessionConfig {
-  const secret = process.env.SESSION_SECRET;
-  const passcode = process.env.DEMO_PASSCODE;
-  if (!secret || secret.length < 32) throw new Error("SESSION_SECRET must be set to at least 32 characters");
-  if (!passcode) throw new Error("DEMO_PASSCODE must be set");
-  return { secret, passcode };
-}
-
 /** Access tokens are signed with the passcode mixed in, so changing the passcode revokes them. */
-function accessSecret({ secret, passcode }: SessionConfig): string {
-  return `${secret}:${passcode}`;
+function accessSecret({ SESSION_SECRET, DEMO_PASSCODE }: SessionEnv): string {
+  return `${SESSION_SECRET}:${DEMO_PASSCODE}`;
 }
 
 export async function isCorrectPasscode(attempt: string): Promise<boolean> {
-  const config = sessionConfig();
-  return secretsMatch(config.secret, attempt, config.passcode);
+  const env = sessionEnv();
+  return secretsMatch(env.SESSION_SECRET, attempt, env.DEMO_PASSCODE);
 }
 
 export async function issueAccessToken(): Promise<string> {
-  return sign(accessSecret(sessionConfig()), ACCESS_GRANTED);
+  return sign(accessSecret(sessionEnv()), ACCESS_GRANTED);
 }
 
 export async function hasAccess(token: string | undefined): Promise<boolean> {
-  return (await unsign(accessSecret(sessionConfig()), token)) === ACCESS_GRANTED;
+  return (await unsign(accessSecret(sessionEnv()), token)) === ACCESS_GRANTED;
 }
 
-export async function issueSandboxToken(sandboxId: string): Promise<string> {
-  return sign(sessionConfig().secret, sandboxId);
+export async function issueSandboxToken(sandboxId: SandboxId): Promise<string> {
+  return sign(sessionEnv().SESSION_SECRET, sandboxId);
 }
 
-export async function readSandboxId(token: string | undefined): Promise<string | null> {
-  const value = await unsign(sessionConfig().secret, token);
-  return value && UUID_PATTERN.test(value) ? value : null;
+/** The sandbox id carried by a valid sandbox cookie — the only place a SandboxId is minted. */
+export async function readSandboxId(token: string | undefined): Promise<SandboxId | null> {
+  const value = await unsign(sessionEnv().SESSION_SECRET, token);
+  return value && UUID_PATTERN.test(value) ? asSandboxId(value) : null;
 }
 
-/** Only same-site relative paths are allowed as post-login redirects. */
-export function safeRedirectPath(next: string | null | undefined): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+export function newSandboxId(): SandboxId {
+  return asSandboxId(crypto.randomUUID());
 }

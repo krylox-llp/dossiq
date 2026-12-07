@@ -1,20 +1,29 @@
-import { APPLICATION_TYPE_LABELS } from "@/domain/dossier";
+import { BrandMark } from "@/app/BrandMark";
+import { totalDocuments, type DocumentCountByStatus } from "@/domain/document";
+import { DOCUMENT_STATUSES, DOCUMENT_STATUS_LABELS } from "@/domain/documentStatus";
+import { APPLICATION_TYPE_LABELS, TARGET_AUTHORITY_LABELS } from "@/domain/dossier";
 import { container } from "@/infrastructure/container";
-import { currentSandboxId } from "@/infrastructure/session/currentSandbox";
+import { requireReadySandbox } from "@/infrastructure/requireReadySandbox";
 
 export const dynamic = "force-dynamic";
 
+/** e.g. "80 Documents: 72 Empty · 8 Drafted" (statuses with no Documents are omitted). */
+function describeDocumentCounts(counts: DocumentCountByStatus): string {
+  const breakdown = DOCUMENT_STATUSES.filter((status) => counts[status] > 0)
+    .map((status) => `${counts[status]} ${DOCUMENT_STATUS_LABELS[status]}`)
+    .join(" · ");
+  const total = totalDocuments(counts);
+  return total === 0 ? "No Documents yet" : `${total} Documents: ${breakdown}`;
+}
+
 export default async function HomePage() {
-  const sandboxId = await currentSandboxId();
-  const { ensureSandbox, getSandboxOverview } = container();
-  await ensureSandbox.execute(sandboxId);
-  const { dossiers, libraryDocuments } = await getSandboxOverview.execute(sandboxId);
+  const sandboxId = await requireReadySandbox();
+  const { dossiers, libraryDocuments } = await container().getSandboxOverview.execute(sandboxId);
 
   return (
     <main className="mx-auto max-w-4xl p-4 sm:p-8">
-      <header className="mb-8 flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-900 font-bold text-white">D</span>
-        <h1 className="text-xl font-semibold">Drafty</h1>
+      <header className="mb-8">
+        <BrandMark />
       </header>
 
       <section className="mb-10">
@@ -31,14 +40,14 @@ export default async function HomePage() {
                     {dossier.format}
                   </span>
                   <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-700">
-                    India ({dossier.targetAuthority})
+                    {TARGET_AUTHORITY_LABELS[dossier.targetAuthority]}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-neutral-600">
                   {dossier.dosageForm} · {dossier.strengths.join(", ")} · {APPLICATION_TYPE_LABELS[dossier.applicationType]}
                 </p>
                 <p className="mt-3 text-sm text-neutral-700">
-                  {dossier.sectionCount} Sections · {dossier.draftedDocumentCount} of {dossier.documentCount} Documents drafted
+                  {dossier.sectionCount} Sections · {describeDocumentCounts(dossier.documentCountByStatus)}
                 </p>
               </li>
             ))}

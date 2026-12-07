@@ -6,6 +6,10 @@
 export const TARGET_AUTHORITIES = ["CDSCO"] as const;
 export type TargetAuthority = (typeof TARGET_AUTHORITIES)[number];
 
+export const TARGET_AUTHORITY_LABELS: Record<TargetAuthority, string> = {
+  CDSCO: "India (CDSCO)",
+};
+
 export const FORMATS = ["CTD"] as const;
 export type Format = (typeof FORMATS)[number];
 

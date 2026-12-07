@@ -1,29 +1,24 @@
 import { parseBoilerplate } from "@/domain/draftContent";
-import { generateTemplateStructure } from "@/domain/templateStructure/generateTemplateStructure";
+import type { LibraryDocumentVersionId, SandboxId } from "@/domain/ids";
 import {
   addPlannedDocument,
   findSectionByCode,
   replacePlannedDraft,
   type TemplateStructurePlan,
 } from "@/domain/templateStructure/plan";
-import type { TemplateLookup } from "../createDossier";
-import type {
-  DemoCertificateRenderer,
-  DossierRepository,
-  FileStorage,
-  LibraryRepository,
-  SandboxSeeder,
-} from "../ports";
+import { planNewDossier } from "../createDossier";
+import type { DossierRepository, FileStorage, LibraryRepository, SandboxSeeder, TemplateLookup } from "../ports";
 import { storagePaths } from "../storagePaths";
 import { DEMO_DESCRIPTION_AND_COMPOSITION, DEMO_DOSSIER_INPUTS, DEMO_LIBRARY, type DemoLibraryEntry } from "./demoContent";
+import type { DemoCertificateRenderer } from "./ports";
 
 interface StoredLibraryEntry {
   readonly entry: DemoLibraryEntry;
-  readonly versionId: string;
+  readonly libraryDocumentVersionId: LibraryDocumentVersionId;
 }
 
 /**
- * Fills a new sandbox with the demo Library and the fictional Paracetamol
+ * Fills an empty sandbox with the demo Library and the fictional Paracetamol
  * 500 mg Dossier, with one Section drafted and the site certificates linked.
  */
 export class SeedDemoSandbox implements SandboxSeeder {
@@ -36,25 +31,30 @@ export class SeedDemoSandbox implements SandboxSeeder {
     private readonly newKey: () => string = () => crypto.randomUUID(),
   ) {}
 
-  async seed(sandboxId: string): Promise<void> {
+  async seed(sandboxId: SandboxId): Promise<void> {
     const stored = await Promise.all(DEMO_LIBRARY.map((entry) => this.storeLibraryEntry(sandboxId, entry)));
     await this.dossiers.create(sandboxId, DEMO_DOSSIER_INPUTS, this.demoPlan(stored));
   }
 
-  private async storeLibraryEntry(sandboxId: string, entry: DemoLibraryEntry): Promise<StoredLibraryEntry> {
-    const storagePath = storagePaths.libraryVersion(sandboxId, this.newKey(), 1, entry.fileName);
+  private async storeLibraryEntry(sandboxId: SandboxId, entry: DemoLibraryEntry): Promise<StoredLibraryEntry> {
+    const storagePath = storagePaths.libraryVersion({
+      sandboxId,
+      documentKey: this.newKey(),
+      versionNumber: 1,
+      fileName: entry.fileName,
+    });
     await this.storage.put(storagePath, await this.certificates.render(entry.certificate), "application/pdf");
-    const { versionId } = await this.library.addDocument(sandboxId, {
+    const { libraryDocumentVersionId } = await this.library.addDocument(sandboxId, {
       title: entry.title,
       category: entry.category,
       fileName: entry.fileName,
       storagePath,
     });
-    return { entry, versionId };
+    return { entry, libraryDocumentVersionId };
   }
 
   private demoPlan(stored: readonly StoredLibraryEntry[]): TemplateStructurePlan {
-    let plan = generateTemplateStructure(this.templateFor(DEMO_DOSSIER_INPUTS.targetAuthority), DEMO_DOSSIER_INPUTS);
+    let plan = planNewDossier(this.templateFor, DEMO_DOSSIER_INPUTS);
 
     plan = replacePlannedDraft(
       plan,
@@ -63,12 +63,12 @@ export class SeedDemoSandbox implements SandboxSeeder {
       "drafted",
     );
 
-    for (const { entry, versionId } of stored) {
+    for (const { entry, libraryDocumentVersionId } of stored) {
       if (!entry.linkIntoSection) continue;
       plan = addPlannedDocument(plan, findSectionByCode(plan, entry.linkIntoSection).key, {
         kind: "library_link",
         title: entry.title,
-        libraryDocumentVersionId: versionId,
+        libraryDocumentVersionId,
         status: "drafted",
       });
     }

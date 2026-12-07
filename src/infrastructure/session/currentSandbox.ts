@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import type { SandboxId } from "@/domain/ids";
 import { SANDBOX_COOKIE, readSandboxId } from "./demoSession";
 
 export class MissingSandboxError extends Error {
@@ -10,7 +11,7 @@ export class MissingSandboxError extends Error {
 }
 
 /** The current visitor's sandbox id, as issued by middleware. */
-export async function currentSandboxId(): Promise<string> {
+export async function currentSandboxId(): Promise<SandboxId> {
   const sandboxId = await readSandboxId((await cookies()).get(SANDBOX_COOKIE)?.value);
   if (!sandboxId) throw new MissingSandboxError();
   return sandboxId;

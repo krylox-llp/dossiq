@@ -7,6 +7,14 @@
 export const DOCUMENT_STATUSES = ["empty", "drafted", "in_review", "changes_requested", "approved"] as const;
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 
+export const DOCUMENT_STATUS_LABELS: Record<DocumentStatus, string> = {
+  empty: "Empty",
+  drafted: "Drafted",
+  in_review: "In Review",
+  changes_requested: "Changes Requested",
+  approved: "Approved",
+};
+
 export const ROLES = ["author", "reviewer"] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -48,18 +56,21 @@ export class StatusTransitionError extends Error {
   }
 }
 
-export function transitionDocumentStatus(status: DocumentStatus, action: DocumentAction, role: Role): StatusTransition {
+/** Why the transition is not allowed, or null if it is. */
+function violation(status: DocumentStatus, action: DocumentAction, role: Role): string | null {
   const rule = RULES[action];
-  if (rule.role !== role) {
-    throw new StatusTransitionError(action, status, role, `only a ${rule.role} may do this`);
-  }
-  if (!rule.from.includes(status)) {
-    throw new StatusTransitionError(action, status, role, `allowed only from ${rule.from.join(", ")}`);
-  }
-  return { from: status, to: rule.to, action, supersedesApproval: status === "approved" && rule.to !== "approved" };
+  if (rule.role !== role) return `only a ${rule.role} may do this`;
+  if (!rule.from.includes(status)) return `allowed only from ${rule.from.join(", ")}`;
+  return null;
 }
 
-export function canTransition(status: DocumentStatus, action: DocumentAction, role: Role): boolean {
-  const rule = RULES[action];
-  return rule.role === role && rule.from.includes(status);
+export function transitionDocumentStatus(status: DocumentStatus, action: DocumentAction, role: Role): StatusTransition {
+  const reason = violation(status, action, role);
+  if (reason) throw new StatusTransitionError(action, status, role, reason);
+  const to = RULES[action].to;
+  return { from: status, to, action, supersedesApproval: status === "approved" && to !== "approved" };
+}
+
+export function canTransitionDocumentStatus(status: DocumentStatus, action: DocumentAction, role: Role): boolean {
+  return violation(status, action, role) === null;
 }

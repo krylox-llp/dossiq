@@ -1,5 +1,12 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import type { LibraryDocumentSummary, LibraryRepository, NewLibraryDocument } from "@/application/ports";
+import {
+  asLibraryDocumentId,
+  asLibraryDocumentVersionId,
+  type LibraryDocumentId,
+  type LibraryDocumentVersionId,
+  type SandboxId,
+} from "@/domain/ids";
 import type { Database } from "./client";
 import { libraryDocuments, libraryDocumentVersions } from "./schema";
 
@@ -7,9 +14,9 @@ export class DrizzleLibraryRepository implements LibraryRepository {
   constructor(private readonly db: Database) {}
 
   async addDocument(
-    sandboxId: string,
+    sandboxId: SandboxId,
     document: NewLibraryDocument,
-  ): Promise<{ libraryDocumentId: string; versionId: string }> {
+  ): Promise<{ libraryDocumentId: LibraryDocumentId; libraryDocumentVersionId: LibraryDocumentVersionId }> {
     return this.db.transaction(async (tx) => {
       const [libraryDocument] = await tx
         .insert(libraryDocuments)
@@ -25,18 +32,21 @@ export class DrizzleLibraryRepository implements LibraryRepository {
           storagePath: document.storagePath,
         })
         .returning({ id: libraryDocumentVersions.id });
-      return { libraryDocumentId: libraryDocument.id, versionId: version.id };
+      return {
+        libraryDocumentId: asLibraryDocumentId(libraryDocument.id),
+        libraryDocumentVersionId: asLibraryDocumentVersionId(version.id),
+      };
     });
   }
 
-  async list(sandboxId: string): Promise<LibraryDocumentSummary[]> {
+  async listSummaries(sandboxId: SandboxId): Promise<LibraryDocumentSummary[]> {
     const rows = await this.db
       .selectDistinctOn([libraryDocuments.id], {
         id: libraryDocuments.id,
         title: libraryDocuments.title,
         category: libraryDocuments.category,
         latestVersionNumber: libraryDocumentVersions.versionNumber,
-        latestVersionId: libraryDocumentVersions.id,
+        libraryDocumentVersionId: libraryDocumentVersions.id,
         fileName: libraryDocumentVersions.fileName,
       })
       .from(libraryDocuments)
@@ -49,6 +59,13 @@ export class DrizzleLibraryRepository implements LibraryRepository {
       )
       .where(eq(libraryDocuments.sandboxId, sandboxId))
       .orderBy(asc(libraryDocuments.id), desc(libraryDocumentVersions.versionNumber));
-    return rows.sort((a, b) => a.title.localeCompare(b.title));
+
+    return rows
+      .map((row) => ({
+        ...row,
+        id: asLibraryDocumentId(row.id),
+        libraryDocumentVersionId: asLibraryDocumentVersionId(row.libraryDocumentVersionId),
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title));
   }
 }

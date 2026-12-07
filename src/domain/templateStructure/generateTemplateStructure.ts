@@ -1,7 +1,8 @@
-import { assertValidDossierInputs, type NewDossierInputs } from "../dossier";
+import { assertValidDossierInputs, type NewDossierInputs, type TargetAuthority } from "../dossier";
 import { parseBoilerplate } from "../draftContent";
+import { asSectionKey, type SectionKey } from "../ids";
 import type { PlannedDocument, PlannedSection, TemplateStructurePlan } from "./plan";
-import type { DossierTemplate, GroupTemplate, RepeatRule, TemplateNode } from "./template";
+import type { DossierTemplate, RepeatRule, SectionTemplate } from "./template";
 import {
   renderTokens,
   tokensForDrugSubstance,
@@ -10,7 +11,17 @@ import {
   type TokenValues,
 } from "./templateTokens";
 
-/** One concrete copy of a template node: which token values it renders with. */
+export class TemplateAuthorityMismatchError extends Error {
+  constructor(
+    readonly templateAuthority: TargetAuthority,
+    readonly inputsAuthority: TargetAuthority,
+  ) {
+    super(`Template is for ${templateAuthority}, but the inputs target ${inputsAuthority}`);
+    this.name = "TemplateAuthorityMismatchError";
+  }
+}
+
+/** One concrete copy of a Section template: which token values it renders with. */
 interface Instance {
   readonly tokens: TokenValues;
   readonly keySuffix: string;
@@ -33,14 +44,14 @@ function instancesFor(repeat: RepeatRule | undefined, inputs: NewDossierInputs, 
   }
 }
 
-function initialDocuments(node: TemplateNode, title: string, tokens: TokenValues): PlannedDocument[] {
-  if (node.kind !== "draft") return [];
+function initialDocuments(template: SectionTemplate, title: string, tokens: TokenValues): PlannedDocument[] {
+  if (template.kind !== "draft") return [];
   return [
     {
       kind: "draft",
       title,
-      content: parseBoilerplate(renderTokens(node.boilerplate, tokens)),
-      status: node.prefilled ? "drafted" : "empty",
+      content: parseBoilerplate(renderTokens(template.boilerplate, tokens)),
+      status: template.prefilled ? "drafted" : "empty",
     },
   ];
 }
@@ -48,35 +59,35 @@ function initialDocuments(node: TemplateNode, title: string, tokens: TokenValues
 /**
  * Builds the Template Structure for a new Dossier: filters the template by
  * Application Type, repeats groups per drug substance / strength, renders
- * `{{tokens}}`, and gives every Draft leaf its starting Draft.
+ * `{{tokens}}`, and gives every Draft Section its starting Draft.
  */
 export function generateTemplateStructure(template: DossierTemplate, inputs: NewDossierInputs): TemplateStructurePlan {
   assertValidDossierInputs(inputs);
   if (template.targetAuthority !== inputs.targetAuthority) {
-    throw new Error(`Template is for ${template.targetAuthority}, inputs target ${inputs.targetAuthority}`);
+    throw new TemplateAuthorityMismatchError(template.targetAuthority, inputs.targetAuthority);
   }
 
   const sections: PlannedSection[] = [];
 
-  const visit = (nodes: readonly TemplateNode[], parentKey: string | null, tokens: TokenValues) => {
+  const visit = (templates: readonly SectionTemplate[], parentKey: SectionKey | null, tokens: TokenValues) => {
     let position = 0;
-    for (const node of nodes) {
-      if (node.appliesTo && !node.appliesTo.includes(inputs.applicationType)) continue;
-      const repeat = node.kind === "group" ? node.repeat : undefined;
+    for (const template of templates) {
+      if (template.appliesTo && !template.appliesTo.includes(inputs.applicationType)) continue;
+      const repeat = template.kind === "group" ? template.repeat : undefined;
 
       for (const instance of instancesFor(repeat, inputs, tokens)) {
-        const key = `${parentKey ?? ""}/${node.code}${instance.keySuffix}`;
-        const title = renderTokens(node.title, instance.tokens);
+        const key = asSectionKey(`${parentKey ?? ""}/${template.code}${instance.keySuffix}`);
+        const title = renderTokens(template.title, instance.tokens);
         sections.push({
           key,
           parentKey,
-          code: node.code,
+          code: template.code,
           title,
           position: position++,
-          required: node.required ?? true,
-          documents: initialDocuments(node, title, instance.tokens),
+          required: template.required ?? true,
+          documents: initialDocuments(template, title, instance.tokens),
         });
-        if (node.kind === "group") visit((node as GroupTemplate).children, key, instance.tokens);
+        if (template.kind === "group") visit(template.children, key, instance.tokens);
       }
     }
   };

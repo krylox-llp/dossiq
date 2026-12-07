@@ -5,6 +5,7 @@ import {
   SESSION_COOKIE_OPTIONS,
   hasAccess,
   issueSandboxToken,
+  newSandboxId,
   readSandboxId,
 } from "@/infrastructure/session/demoSession";
 
@@ -28,7 +29,7 @@ export async function middleware(request: NextRequest) {
 
   if (await readSandboxId(request.cookies.get(SANDBOX_COOKIE)?.value)) return NextResponse.next();
 
-  const token = await issueSandboxToken(crypto.randomUUID());
+  const token = await issueSandboxToken(newSandboxId());
   request.cookies.set(SANDBOX_COOKIE, token);
   const response = NextResponse.next({ request });
   response.cookies.set(SANDBOX_COOKIE, token, SESSION_COOKIE_OPTIONS);

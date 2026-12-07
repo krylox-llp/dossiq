@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 import {
   boolean,
   check,
@@ -12,14 +12,32 @@ import {
   unique,
   uuid,
   type AnyPgColumn,
+  type PgColumn,
 } from "drizzle-orm/pg-core";
-import type { DrugSubstance, Organisation } from "@/domain/dossier";
+import { DOCUMENT_KINDS } from "@/domain/document";
+import { DOCUMENT_ACTIONS, DOCUMENT_STATUSES, ROLES } from "@/domain/documentStatus";
+import {
+  APPLICATION_TYPES,
+  FORMATS,
+  TARGET_AUTHORITIES,
+  type DrugSubstance,
+  type Organisation,
+} from "@/domain/dossier";
 import type { DraftContent } from "@/domain/draftContent";
 
 /**
  * Every content table carries sandbox_id so repositories can scope every query
  * by it, and so idle-sandbox clean-up is a single cascading delete.
  */
+
+/**
+ * CHECK constraint restricting a text column to a domain enum. The values are
+ * compile-time constants from the domain, so inlining them is safe.
+ */
+function enumCheck(name: string, column: PgColumn, values: readonly string[]) {
+  const literals = values.map((value) => `'${value.replace(/'/g, "''")}'`).join(", ");
+  return check(name, sql`${column} in (${sql.raw(literals)})` as SQL);
+}
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -47,12 +65,17 @@ export const dossiers = pgTable(
     drugSubstances: jsonb("drug_substances").$type<DrugSubstance[]>().notNull(),
     applicant: jsonb("applicant").$type<Organisation>().notNull(),
     manufacturingSite: jsonb("manufacturing_site").$type<Organisation>().notNull(),
-    targetAuthority: text("target_authority").notNull(),
-    applicationType: text("application_type").notNull(),
-    format: text("format").notNull(),
+    targetAuthority: text("target_authority", { enum: TARGET_AUTHORITIES }).notNull(),
+    applicationType: text("application_type", { enum: APPLICATION_TYPES }).notNull(),
+    format: text("format", { enum: FORMATS }).notNull(),
     createdAt: createdAt(),
   },
-  (table) => [index("dossiers_sandbox_idx").on(table.sandboxId)],
+  (table) => [
+    index("dossiers_sandbox_idx").on(table.sandboxId),
+    enumCheck("dossiers_target_authority_valid", table.targetAuthority, TARGET_AUTHORITIES),
+    enumCheck("dossiers_application_type_valid", table.applicationType, APPLICATION_TYPES),
+    enumCheck("dossiers_format_valid", table.format, FORMATS),
+  ],
 );
 
 export const sections = pgTable(
@@ -123,10 +146,8 @@ export const documents = pgTable(
       .references(() => sections.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     position: integer("position").notNull(),
-    kind: text("kind", { enum: ["draft", "upload", "library_link"] }).notNull(),
-    status: text("status", {
-      enum: ["empty", "drafted", "in_review", "changes_requested", "approved"],
-    }).notNull(),
+    kind: text("kind", { enum: DOCUMENT_KINDS }).notNull(),
+    status: text("status", { enum: DOCUMENT_STATUSES }).notNull(),
     draftContent: jsonb("draft_content").$type<DraftContent>(),
     uploadFileName: text("upload_file_name"),
     uploadStoragePath: text("upload_storage_path"),
@@ -137,6 +158,8 @@ export const documents = pgTable(
   },
   (table) => [
     index("documents_section_idx").on(table.sandboxId, table.sectionId),
+    enumCheck("documents_kind_valid", table.kind, DOCUMENT_KINDS),
+    enumCheck("documents_status_valid", table.status, DOCUMENT_STATUSES),
     foreignKey({
       columns: [table.libraryDocumentVersionId],
       foreignColumns: [libraryDocumentVersions.id],
@@ -159,14 +182,20 @@ export const documentStatusChanges = pgTable(
     documentId: uuid("document_id")
       .notNull()
       .references(() => documents.id, { onDelete: "cascade" }),
-    fromStatus: text("from_status").notNull(),
-    toStatus: text("to_status").notNull(),
-    action: text("action").notNull(),
-    role: text("role").notNull(),
+    fromStatus: text("from_status", { enum: DOCUMENT_STATUSES }).notNull(),
+    toStatus: text("to_status", { enum: DOCUMENT_STATUSES }).notNull(),
+    action: text("action", { enum: DOCUMENT_ACTIONS }).notNull(),
+    role: text("role", { enum: ROLES }).notNull(),
     supersedesApproval: boolean("supersedes_approval").notNull().default(false),
     changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [index("document_status_changes_document_idx").on(table.sandboxId, table.documentId)],
+  (table) => [
+    index("document_status_changes_document_idx").on(table.sandboxId, table.documentId),
+    enumCheck("document_status_changes_from_valid", table.fromStatus, DOCUMENT_STATUSES),
+    enumCheck("document_status_changes_to_valid", table.toStatus, DOCUMENT_STATUSES),
+    enumCheck("document_status_changes_action_valid", table.action, DOCUMENT_ACTIONS),
+    enumCheck("document_status_changes_role_valid", table.role, ROLES),
+  ],
 );
 
 export interface CommentAnchor {
@@ -183,11 +212,14 @@ export const comments = pgTable(
     documentId: uuid("document_id")
       .notNull()
       .references(() => documents.id, { onDelete: "cascade" }),
-    role: text("role").notNull(),
+    role: text("role", { enum: ROLES }).notNull(),
     body: text("body").notNull(),
     anchor: jsonb("anchor").$type<CommentAnchor>(),
     resolved: boolean("resolved").notNull().default(false),
     createdAt: createdAt(),
   },
-  (table) => [index("comments_document_idx").on(table.sandboxId, table.documentId)],
+  (table) => [
+    index("comments_document_idx").on(table.sandboxId, table.documentId),
+    enumCheck("comments_role_valid", table.role, ROLES),
+  ],
 );

@@ -1,10 +1,13 @@
 import type { NewDossierInputs } from "@/domain/dossier";
+import type { DossierId, SandboxId } from "@/domain/ids";
 import { generateTemplateStructure } from "@/domain/templateStructure/generateTemplateStructure";
-import type { DossierTemplate } from "@/domain/templateStructure/template";
-import type { TargetAuthority } from "@/domain/dossier";
-import type { DossierRepository } from "./ports";
+import type { TemplateStructurePlan } from "@/domain/templateStructure/plan";
+import type { DossierRepository, TemplateLookup } from "./ports";
 
-export type TemplateLookup = (targetAuthority: TargetAuthority) => DossierTemplate;
+/** The Template Structure a New Dossier with these inputs starts from. */
+export function planNewDossier(templateFor: TemplateLookup, inputs: NewDossierInputs): TemplateStructurePlan {
+  return generateTemplateStructure(templateFor(inputs.targetAuthority), inputs);
+}
 
 /** New Dossier: builds its Template Structure from the inputs and stores it. */
 export class CreateDossier {
@@ -13,8 +16,7 @@ export class CreateDossier {
     private readonly dossiers: DossierRepository,
   ) {}
 
-  async execute(sandboxId: string, inputs: NewDossierInputs): Promise<{ dossierId: string }> {
-    const plan = generateTemplateStructure(this.templateFor(inputs.targetAuthority), inputs);
-    return this.dossiers.create(sandboxId, inputs, plan);
+  async execute(sandboxId: SandboxId, inputs: NewDossierInputs): Promise<{ dossierId: DossierId }> {
+    return this.dossiers.create(sandboxId, inputs, planNewDossier(this.templateFor, inputs));
   }
 }

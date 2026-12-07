@@ -1,5 +1,7 @@
+import type { DocumentKind } from "../document";
 import type { DocumentStatus } from "../documentStatus";
 import type { DraftContent } from "../draftContent";
+import type { LibraryDocumentVersionId, SectionKey } from "../ids";
 
 /**
  * A concrete Template Structure for one product, before it is stored: the
@@ -9,24 +11,24 @@ import type { DraftContent } from "../draftContent";
  */
 
 export interface PlannedDraft {
-  readonly kind: "draft";
+  readonly kind: Extract<DocumentKind, "draft">;
   readonly title: string;
   readonly content: DraftContent;
   readonly status: DocumentStatus;
 }
 
 export interface PlannedLibraryLink {
-  readonly kind: "library_link";
+  readonly kind: Extract<DocumentKind, "library_link">;
   readonly title: string;
-  readonly libraryDocumentVersionId: string;
+  readonly libraryDocumentVersionId: LibraryDocumentVersionId;
   readonly status: DocumentStatus;
 }
 
 export type PlannedDocument = PlannedDraft | PlannedLibraryLink;
 
 export interface PlannedSection {
-  readonly key: string;
-  readonly parentKey: string | null;
+  readonly key: SectionKey;
+  readonly parentKey: SectionKey | null;
   readonly code: string;
   readonly title: string;
   readonly position: number;
@@ -38,27 +40,41 @@ export interface TemplateStructurePlan {
   readonly sections: readonly PlannedSection[];
 }
 
+export type SectionLookup = { readonly by: "code"; readonly code: string } | { readonly by: "key"; readonly key: SectionKey };
+
 export class SectionNotFoundError extends Error {
-  constructor(readonly code: string, matches: number) {
+  constructor(
+    readonly lookup: SectionLookup,
+    /** How many Sections matched: 0 (absent) or more than 1 (ambiguous code). */
+    readonly matches: number,
+  ) {
+    const target = lookup.by === "code" ? `code ${lookup.code}` : `key ${lookup.key}`;
     super(
       matches === 0
-        ? `No Section with code ${code} in the plan`
-        : `Section code ${code} is ambiguous (${matches} matches); select by key instead`,
+        ? `No Section with ${target} in the plan`
+        : `Section ${target} is ambiguous (${matches} matches); select by key instead`,
     );
     this.name = "SectionNotFoundError";
+  }
+}
+
+export class SectionHasNoDraftError extends Error {
+  constructor(readonly section: Pick<PlannedSection, "key" | "code">) {
+    super(`Section ${section.code} has no Draft to replace`);
+    this.name = "SectionHasNoDraftError";
   }
 }
 
 /** The single Section with this CTD code. Throws if absent or repeated. */
 export function findSectionByCode(plan: TemplateStructurePlan, code: string): PlannedSection {
   const matches = plan.sections.filter((section) => section.code === code);
-  if (matches.length !== 1) throw new SectionNotFoundError(code, matches.length);
+  if (matches.length !== 1) throw new SectionNotFoundError({ by: "code", code }, matches.length);
   return matches[0];
 }
 
 function updateSection(
   plan: TemplateStructurePlan,
-  key: string,
+  key: SectionKey,
   update: (section: PlannedSection) => PlannedSection,
 ): TemplateStructurePlan {
   let found = false;
@@ -67,14 +83,14 @@ function updateSection(
     found = true;
     return update(section);
   });
-  if (!found) throw new SectionNotFoundError(key, 0);
+  if (!found) throw new SectionNotFoundError({ by: "key", key }, 0);
   return { sections };
 }
 
 /** Returns a new plan with the Document appended to the Section. */
 export function addPlannedDocument(
   plan: TemplateStructurePlan,
-  sectionKey: string,
+  sectionKey: SectionKey,
   document: PlannedDocument,
 ): TemplateStructurePlan {
   return updateSection(plan, sectionKey, (section) => ({ ...section, documents: [...section.documents, document] }));
@@ -83,15 +99,15 @@ export function addPlannedDocument(
 /** Returns a new plan whose Section's first Draft has the given content and status. */
 export function replacePlannedDraft(
   plan: TemplateStructurePlan,
-  sectionKey: string,
+  sectionKey: SectionKey,
   content: DraftContent,
   status: DocumentStatus,
 ): TemplateStructurePlan {
   return updateSection(plan, sectionKey, (section) => {
     const index = section.documents.findIndex((document) => document.kind === "draft");
-    if (index < 0) throw new SectionNotFoundError(`${section.code} (draft)`, 0);
-    const documents = section.documents.map((document, i) =>
-      i === index ? { ...(document as PlannedDraft), content, status } : document,
+    if (index < 0) throw new SectionHasNoDraftError(section);
+    const documents = section.documents.map((document, i): PlannedDocument =>
+      i === index && document.kind === "draft" ? { ...document, content, status } : document,
     );
     return { ...section, documents };
   });

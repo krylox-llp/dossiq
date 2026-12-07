@@ -28,7 +28,7 @@ function buildContainer() {
   const seeder = new SeedDemoSandbox(templateFor, dossiers, library, storage, new PdfLibDemoCertificateRenderer());
 
   return {
-    ensureSandbox: new EnsureSandbox(sandboxes, seeder),
+    ensureSandbox: new EnsureSandbox(sandboxes, storage, seeder),
     createDossier: new CreateDossier(templateFor, dossiers),
     getSandboxOverview: new GetSandboxOverview(dossiers, library),
   };

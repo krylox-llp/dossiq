@@ -1,5 +1,5 @@
 import type { NewDossierInputs } from "@/domain/dossier";
-import type { DemoCertificate } from "../ports";
+import type { DemoCertificate } from "./ports";
 
 /**
  * Seed content for every demo sandbox. All companies, people and numbers are
@@ -7,14 +7,16 @@ import type { DemoCertificate } from "../ports";
  */
 
 export const DEMO_COMPANY = "Aurelin Pharma Pvt. Ltd. (fictional)";
+const DEMO_APPLICANT_ADDRESS = "Plot 14, Fictional Industrial Estate, Pune 411000, India";
 const DEMO_SITE = "Aurelin Pharma — Unit II (fictional)";
+const DEMO_SITE_ADDRESS = "Survey No. 22, Fictional Pharma Park, Ahmedabad 382000, India";
 const DEMO_API_MAKER = "Veridane Chemicals Ltd. (fictional)";
 
 export const DEMO_DOSSIER_INPUTS: NewDossierInputs = {
   product: { name: "Paracetamol 500 mg tablets", dosageForm: "film-coated tablets", strengths: ["500 mg"] },
   drugSubstances: [{ name: "Paracetamol", manufacturer: DEMO_API_MAKER }],
-  applicant: { name: DEMO_COMPANY, address: "Plot 14, Fictional Industrial Estate, Pune 411000, India" },
-  manufacturingSite: { name: DEMO_SITE, address: "Survey No. 22, Fictional Pharma Park, Ahmedabad 382000, India" },
+  applicant: { name: DEMO_COMPANY, address: DEMO_APPLICANT_ADDRESS },
+  manufacturingSite: { name: DEMO_SITE, address: DEMO_SITE_ADDRESS },
   targetAuthority: "CDSCO",
   applicationType: "approved_drug",
   format: "CTD",
@@ -49,7 +51,7 @@ export const DEMO_LIBRARY: readonly DemoLibraryEntry[] = [
       issuer: "State Licensing Authority (fictional)",
       lines: [
         `This is to certify that ${DEMO_SITE}`,
-        "Survey No. 22, Fictional Pharma Park, Ahmedabad 382000, India",
+        DEMO_SITE_ADDRESS,
         "complies with the requirements of Schedule M of the Drugs Rules, 1945",
         "for the manufacture of tablets, capsules and oral liquids.",
         "Certificate No.: GMP/FIC/2026/0142    Valid until: 31-Dec-2028",

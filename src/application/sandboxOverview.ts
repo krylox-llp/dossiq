@@ -1,3 +1,4 @@
+import type { SandboxId } from "@/domain/ids";
 import type { DossierRepository, DossierSummary, LibraryDocumentSummary, LibraryRepository } from "./ports";
 
 export interface SandboxOverview {
@@ -12,10 +13,10 @@ export class GetSandboxOverview {
     private readonly library: LibraryRepository,
   ) {}
 
-  async execute(sandboxId: string): Promise<SandboxOverview> {
+  async execute(sandboxId: SandboxId): Promise<SandboxOverview> {
     const [dossiers, libraryDocuments] = await Promise.all([
       this.dossiers.listSummaries(sandboxId),
-      this.library.list(sandboxId),
+      this.library.listSummaries(sandboxId),
     ]);
     return { dossiers, libraryDocuments };
   }

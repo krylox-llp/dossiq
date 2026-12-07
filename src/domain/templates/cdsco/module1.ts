@@ -1,4 +1,4 @@
-import { draft, group, pdf } from "../../templateStructure/template";
+import { draftSection, pdfSection, sectionGroup } from "../../templateStructure/template";
 
 /**
  * Module 1 — Administrative and regional information for CDSCO (India),
@@ -8,8 +8,8 @@ import { draft, group, pdf } from "../../templateStructure/template";
  * real submission. Comprehensive tables of contents are generated at
  * Compilation and are therefore not Sections here.
  */
-export const cdscoModule1 = group("M1", "Regional — India (CDSCO)", [
-  draft(
+export const cdscoModule1 = sectionGroup("M1", "Regional — India (CDSCO)", [
+  draftSection(
     "1.1",
     "Cover letter",
     `To
@@ -30,7 +30,7 @@ Yours faithfully,
 {{applicant.name}}`,
     { prefilled: true },
   ),
-  draft(
+  draftSection(
     "1.2",
     "Application form",
     `# Application under the New Drugs and Clinical Trials Rules, 2019
@@ -51,9 +51,9 @@ Active ingredient(s): {{drugSubstances.names}}
 {{site.name}}, {{site.address}}`,
     { prefilled: true },
   ),
-  pdf("1.3", "Fee receipt (treasury challan / online payment)"),
-  group("1.4", "Applicant and manufacturer information", [
-    draft(
+  pdfSection("1.3", "Fee receipt (treasury challan / online payment)"),
+  sectionGroup("1.4", "Applicant and manufacturer information", [
+    draftSection(
       "1.4.1",
       "Applicant information",
       `Name of applicant: {{applicant.name}}
@@ -62,7 +62,7 @@ Constitution of the firm: [proprietorship / partnership / company]
 Contact person: [name, designation, telephone, e-mail]`,
       { prefilled: true },
     ),
-    draft(
+    draftSection(
       "1.4.2",
       "Manufacturing site information",
       `Name of manufacturing site: {{site.name}}
@@ -72,12 +72,12 @@ Activities performed at the site: [manufacture, packaging, testing, release]`,
       { prefilled: true },
     ),
   ]),
-  pdf("1.5", "Power of Attorney / authorisation letter"),
-  pdf("1.6", "Manufacturing licence"),
-  pdf("1.7", "GMP certificate (WHO-GMP / Schedule M compliance)"),
-  pdf("1.8", "Free Sale Certificate / Certificate of Pharmaceutical Product", { required: false }),
-  group("1.9", "Product information", [
-    draft(
+  pdfSection("1.5", "Power of Attorney / authorisation letter"),
+  pdfSection("1.6", "Manufacturing licence"),
+  pdfSection("1.7", "GMP certificate (WHO-GMP / Schedule M compliance)"),
+  pdfSection("1.8", "Free Sale Certificate / Certificate of Pharmaceutical Product", { required: false }),
+  sectionGroup("1.9", "Product information", [
+    draftSection(
       "1.9.1",
       "Prescribing information (package insert)",
       `# {{product.name}} {{product.dosageForm}} {{product.strengths}}
@@ -100,7 +100,7 @@ Each [unit] contains: {{drugSubstances.names}} [quantity] [pharmacopoeial grade]
 ## Storage
 [Storage conditions]`,
     ),
-    draft(
+    draftSection(
       "1.9.2",
       "Labels and carton text",
       `# Label and carton text
@@ -112,7 +112,7 @@ Batch No.: [batch number] Mfg. date: [date] Exp. date: [date]
 Storage: [storage statement]
 Schedule: [schedule as applicable]`,
     ),
-    draft(
+    draftSection(
       "1.9.3",
       "Patient information leaflet",
       `# Patient information leaflet — {{product.name}}
@@ -123,13 +123,13 @@ How to take {{product.name}}: [plain-language dosing]`,
       { required: false },
     ),
   ]),
-  draft(
+  draftSection(
     "1.10",
     "Regulatory status in other countries",
     `{{product.name}} is [approved / under review / not filed] in the following countries: [country, approval date, authority].`,
     { appliesTo: ["new_drug"] },
   ),
-  draft(
+  draftSection(
     "1.11",
     "Undertakings",
     `{{applicant.name}} undertakes that:

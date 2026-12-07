@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { StatusTransitionError, canTransition, transitionDocumentStatus } from "./documentStatus";
+import { StatusTransitionError, canTransitionDocumentStatus, transitionDocumentStatus } from "./documentStatus";
 
 describe("transitionDocumentStatus", () => {
   it("walks the happy path: edit → submit → approve", () => {
@@ -29,7 +29,7 @@ describe("transitionDocumentStatus", () => {
   it("enforces roles", () => {
     expect(() => transitionDocumentStatus("in_review", "approve", "author")).toThrow(/only a reviewer/);
     expect(() => transitionDocumentStatus("drafted", "submit_for_review", "reviewer")).toThrow(/only a author/);
-    expect(canTransition("in_review", "approve", "reviewer")).toBe(true);
-    expect(canTransition("empty", "submit_for_review", "author")).toBe(false);
+    expect(canTransitionDocumentStatus("in_review", "approve", "reviewer")).toBe(true);
+    expect(canTransitionDocumentStatus("empty", "submit_for_review", "author")).toBe(false);
   });
 });

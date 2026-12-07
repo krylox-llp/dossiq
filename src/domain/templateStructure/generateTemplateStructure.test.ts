@@ -4,7 +4,7 @@ import { listPlaceholders } from "../draftContent";
 import { cdscoTemplate } from "../templates";
 import { generateTemplateStructure } from "./generateTemplateStructure";
 import { findSectionByCode, type TemplateStructurePlan } from "./plan";
-import { draft, group, pdf, type DossierTemplate } from "./template";
+import { draftSection, pdfSection, sectionGroup, type DossierTemplate } from "./template";
 import { UnknownTemplateTokenError } from "./templateTokens";
 
 const inputs: NewDossierInputs = {
@@ -28,13 +28,13 @@ describe("generateTemplateStructure", () => {
   const tinyTemplate: DossierTemplate = {
     targetAuthority: "CDSCO",
     modules: [
-      group("M3", "Quality", [
-        group("3.2.S", "{{drugSubstance.name}} · {{drugSubstance.manufacturer}}", [draft("3.2.S.1", "General", "About {{drugSubstance.name}} [x]")], {
+      sectionGroup("M3", "Quality", [
+        sectionGroup("3.2.S", "{{drugSubstance.name}} · {{drugSubstance.manufacturer}}", [draftSection("3.2.S.1", "General", "About {{drugSubstance.name}} [x]")], {
           repeat: "per_drug_substance",
         }),
-        group("3.2.P", "{{product.dosageForm}}, {{strength}}", [pdf("3.2.P.8.3", "Stability data")], { repeat: "per_strength" }),
-        draft("3.9", "New drugs only", "x", { appliesTo: ["new_drug"] }),
-        draft("1.1", "Cover", "From {{applicant.name}}", { prefilled: true, required: false }),
+        sectionGroup("3.2.P", "{{product.dosageForm}}, {{strength}}", [pdfSection("3.2.P.8.3", "Stability data")], { repeat: "per_strength" }),
+        draftSection("3.9", "New drugs only", "x", { appliesTo: ["new_drug"] }),
+        draftSection("1.1", "Cover", "From {{applicant.name}}", { prefilled: true, required: false }),
       ]),
     ],
   };
@@ -94,7 +94,7 @@ describe("generateTemplateStructure", () => {
   });
 
   it("rejects unknown tokens", () => {
-    const broken: DossierTemplate = { targetAuthority: "CDSCO", modules: [group("M1", "{{nope}}", [])] };
+    const broken: DossierTemplate = { targetAuthority: "CDSCO", modules: [sectionGroup("M1", "{{nope}}", [])] };
     expect(() => generateTemplateStructure(broken, inputs)).toThrow(UnknownTemplateTokenError);
   });
 

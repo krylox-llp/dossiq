@@ -18,7 +18,7 @@ export type RepeatRule =
   /** One copy per strength of the dosage form (e.g. 3.2.P). */
   | "per_strength";
 
-interface TemplateNodeBase {
+export interface SectionTemplateBase {
   readonly code: string;
   readonly title: string;
   /** Required Sections without Documents count as Gaps. Defaults to true. */
@@ -27,14 +27,15 @@ interface TemplateNodeBase {
   readonly appliesTo?: readonly ApplicationType[];
 }
 
-export interface GroupTemplate extends TemplateNodeBase {
+/** A Section that holds other Sections. */
+export interface SectionGroupTemplate extends SectionTemplateBase {
   readonly kind: "group";
   readonly repeat?: RepeatRule;
-  readonly children: readonly TemplateNode[];
+  readonly children: readonly SectionTemplate[];
 }
 
 /** A leaf Section whose content is written in the app, starting from boilerplate. */
-export interface DraftLeafTemplate extends TemplateNodeBase {
+export interface DraftSectionTemplate extends SectionTemplateBase {
   readonly kind: "draft";
   readonly boilerplate: string;
   /**
@@ -45,39 +46,39 @@ export interface DraftLeafTemplate extends TemplateNodeBase {
 }
 
 /** A leaf Section whose content is an uploaded or Library-linked PDF. */
-export interface PdfLeafTemplate extends TemplateNodeBase {
+export interface PdfSectionTemplate extends SectionTemplateBase {
   readonly kind: "pdf";
 }
 
-export type TemplateNode = GroupTemplate | DraftLeafTemplate | PdfLeafTemplate;
+export type SectionTemplate = SectionGroupTemplate | DraftSectionTemplate | PdfSectionTemplate;
 
 export interface DossierTemplate {
   readonly targetAuthority: TargetAuthority;
-  readonly modules: readonly GroupTemplate[];
+  readonly modules: readonly SectionGroupTemplate[];
 }
 
 /* Builders keep the template data files compact and readable. */
 
-type NodeOptions = Pick<TemplateNodeBase, "required" | "appliesTo">;
+export type SectionTemplateOptions = Pick<SectionTemplateBase, "required" | "appliesTo">;
 
-export function group(
+export function sectionGroup(
   code: string,
   title: string,
-  children: readonly TemplateNode[],
-  options: NodeOptions & { repeat?: RepeatRule } = {},
-): GroupTemplate {
+  children: readonly SectionTemplate[],
+  options: SectionTemplateOptions & { repeat?: RepeatRule } = {},
+): SectionGroupTemplate {
   return { kind: "group", code, title, children, ...options };
 }
 
-export function draft(
+export function draftSection(
   code: string,
   title: string,
   boilerplate: string,
-  options: NodeOptions & { prefilled?: boolean } = {},
-): DraftLeafTemplate {
+  options: SectionTemplateOptions & { prefilled?: boolean } = {},
+): DraftSectionTemplate {
   return { kind: "draft", code, title, boilerplate, ...options };
 }
 
-export function pdf(code: string, title: string, options: NodeOptions = {}): PdfLeafTemplate {
+export function pdfSection(code: string, title: string, options: SectionTemplateOptions = {}): PdfSectionTemplate {
   return { kind: "pdf", code, title, ...options };
 }

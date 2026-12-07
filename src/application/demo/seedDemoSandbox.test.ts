@@ -1,56 +1,49 @@
 import { describe, expect, it } from "vitest";
-import { templateFor } from "@/domain/templates";
-import type { TemplateStructurePlan } from "@/domain/templateStructure/plan";
-import { findSectionByCode } from "@/domain/templateStructure/plan";
 import { listPlaceholders } from "@/domain/draftContent";
-import type { DossierRepository, FileStorage, LibraryRepository, NewLibraryDocument } from "../ports";
+import { asSandboxId } from "@/domain/ids";
+import { findSectionByCode } from "@/domain/templateStructure/plan";
+import { templateFor } from "@/domain/templates";
+import { inMemoryAdapters } from "../testing/inMemoryAdapters";
 import { DEMO_LIBRARY } from "./demoContent";
 import { SeedDemoSandbox } from "./seedDemoSandbox";
 
-function fakes() {
-  const stored: string[] = [];
-  const libraryAdds: NewLibraryDocument[] = [];
-  let createdPlan: TemplateStructurePlan | null = null;
+const sandboxId = asSandboxId("sbx");
+const renderer = { render: async () => new Uint8Array([1]) };
 
-  const storage: FileStorage = { put: async (path) => void stored.push(path) };
-  const library: LibraryRepository = {
-    addDocument: async (_sandboxId, document) => {
-      libraryAdds.push(document);
-      return { libraryDocumentId: `doc-${libraryAdds.length}`, versionId: `ver-${libraryAdds.length}` };
-    },
-    list: async () => [],
-  };
-  const dossiers: DossierRepository = {
-    create: async (_sandboxId, _inputs, plan) => {
-      createdPlan = plan;
-      return { dossierId: "dossier-1" };
-    },
-    listSummaries: async () => [],
-  };
-  return { stored, libraryAdds, storage, library, dossiers, plan: () => createdPlan! };
+function seeder() {
+  const adapters = inMemoryAdapters();
+  let key = 0;
+  const seed = new SeedDemoSandbox(templateFor, adapters.dossiers, adapters.library, adapters.storage, renderer, () => `k${key++}`);
+  return { ...adapters, seed };
 }
 
 describe("SeedDemoSandbox", () => {
   it("stores every Library PDF under the sandbox prefix and links site certificates into Module 1", async () => {
-    const f = fakes();
-    let key = 0;
-    const seeder = new SeedDemoSandbox(templateFor, f.dossiers, f.library, f.storage, { render: async () => new Uint8Array([1]) }, () => `k${key++}`);
+    const { seed, storage, library, dossiers } = seeder();
+    await seed.seed(sandboxId);
 
-    await seeder.seed("sbx");
+    expect(storage.paths()).toHaveLength(DEMO_LIBRARY.length);
+    expect(storage.paths().every((path) => path.startsWith("sandboxes/sbx/library/"))).toBe(true);
 
-    expect(f.stored).toHaveLength(DEMO_LIBRARY.length);
-    expect(f.stored.every((path) => path.startsWith("sandboxes/sbx/library/"))).toBe(true);
-    const plan = f.plan();
+    const versionByTitle = new Map(
+      (await library.listSummaries(sandboxId)).map((doc) => [doc.title, doc.libraryDocumentVersionId]),
+    );
+    const [plan] = dossiers.plansFor(sandboxId);
     expect(findSectionByCode(plan, "1.7").documents).toEqual([
-      expect.objectContaining({ kind: "library_link", libraryDocumentVersionId: "ver-1" }),
+      expect.objectContaining({ kind: "library_link", libraryDocumentVersionId: versionByTitle.get("GMP certificate — Unit II") }),
     ]);
-    expect(findSectionByCode(plan, "1.6").documents[0]).toMatchObject({ kind: "library_link", libraryDocumentVersionId: "ver-2" });
+    expect(findSectionByCode(plan, "1.6").documents).toEqual([
+      expect.objectContaining({
+        kind: "library_link",
+        libraryDocumentVersionId: versionByTitle.get("Manufacturing licence — Unit II"),
+      }),
+    ]);
   });
 
   it("arrives with 3.2.P.1 drafted with real values", async () => {
-    const f = fakes();
-    await new SeedDemoSandbox(templateFor, f.dossiers, f.library, f.storage, { render: async () => new Uint8Array() }).seed("sbx");
-    const description = findSectionByCode(f.plan(), "3.2.P.1").documents[0];
+    const { seed, dossiers } = seeder();
+    await seed.seed(sandboxId);
+    const description = findSectionByCode(dossiers.plansFor(sandboxId)[0], "3.2.P.1").documents[0];
     expect(description.status).toBe("drafted");
     expect(description.kind === "draft" && listPlaceholders(description.content)).toEqual(["film-coating system"]);
   });
