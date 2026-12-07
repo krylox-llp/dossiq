@@ -1,0 +1,155 @@
+supabase/config.toml
+  s_d673e2d43fe02e::t_cd0b5792e56782 1-429
+drizzle.config.ts
+  s_d673e2d43fe02e::t_36728c4fb656b3 1-12
+vitest.config.ts
+  s_d673e2d43fe02e::t_36728c4fb656b3 1-7
+src/application/storagePaths.ts
+  s_d673e2d43fe02e::t_3a2af8a1baedae 1-6,10
+  s_d673e2d43fe02e::t_36261aa4ee23b9 7-9
+src/domain/templates/cdsco/module3.ts
+  s_d673e2d43fe02e::t_70ea3b402e62ae 1-171,173-202
+  s_d673e2d43fe02e::t_c8cac9b69a53c4 172
+src/domain/documentStatus.ts
+  s_d673e2d43fe02e::t_628143a6feb394 1-65
+src/infrastructure/db/drizzleSandboxRepository.ts
+  s_d673e2d43fe02e::t_5bd04109200c49 1-37
+.gitignore
+  s_d673e2d43fe02e::t_c5ab8b230103f4 35
+  s_d673e2d43fe02e::t_cfbeb5923c74c8 1-34,36-42
+src/infrastructure/db/drizzleDossierRepository.ts
+  s_d673e2d43fe02e::t_7cc32dbfcb8593 1-156
+src/infrastructure/pdf/pdfLibDemoCertificateRenderer.ts
+  s_d673e2d43fe02e::t_1652043b02297b 1-51
+src/infrastructure/session/currentSandbox.ts
+  s_d673e2d43fe02e::t_bcfee1dee7accf 1-17
+src/domain/templates/cdsco/module1.ts
+  s_d673e2d43fe02e::t_42201a358f1ee3 1-144
+src/app/passcode/PasscodeForm.tsx
+  s_d673e2d43fe02e::t_1e152ef967c333 1-34
+src/middleware.ts
+  s_d673e2d43fe02e::t_7f3675bc21bd07 1-40
+src/domain/draftContent.test.ts
+  s_d673e2d43fe02e::t_1d51be8f0f5800 1-40
+README.md
+  s_d673e2d43fe02e::t_ecc320f94125d5 1-59
+src/infrastructure/config/serverEnv.ts
+  s_d673e2d43fe02e::t_66c67fc97efead 1-18
+src/domain/templates/index.ts
+  s_d673e2d43fe02e::t_695edc05fc86af 1-17
+src/app/globals.css
+  s_d673e2d43fe02e::t_1e152ef967c333 4-18
+  s_d673e2d43fe02e::t_2ed651ecbc6f75 1-3,19
+src/application/createDossier.ts
+  s_d673e2d43fe02e::t_f933042e429d95 1-20
+src/app/passcode/actions.ts
+  s_d673e2d43fe02e::t_1e152ef967c333 1-23
+next.config.ts
+  s_d673e2d43fe02e::t_ecc320f94125d5 1-6
+  s_d673e2d43fe02e::t_55a29e60c8e129 7-9
+package.json
+  s_d673e2d43fe02e::t_8a219e5639e240 2,16-39
+  s_d673e2d43fe02e::t_36728c4fb656b3 9-13
+  s_d673e2d43fe02e::t_6d3767d3664b5c 1,3-8,14-15,40-41
+src/infrastructure/db/schema.ts
+  s_d673e2d43fe02e::t_11daf3b3ad7e3f 1-99,101-105,114-193
+  s_d673e2d43fe02e::t_226fbed708f2df 100,106-113
+src/application/demo/seedDemoSandbox.test.ts
+  s_d673e2d43fe02e::t_8f9d2a089f4d7d 1-57
+src/infrastructure/db/drizzleLibraryRepository.ts
+  s_d673e2d43fe02e::t_3b158325901574 1-54
+src/application/demo/demoContent.ts
+  s_d673e2d43fe02e::t_f36f0d4240052c 1-92
+src/domain/templateStructure/templateTokens.ts
+  s_d673e2d43fe02e::t_e0cfee38f80bf5 1-53
+.env.example
+  s_d673e2d43fe02e::t_c5ab8b230103f4 1-10
+src/domain/draftContent.ts
+  s_d673e2d43fe02e::t_10af96ea45254c 1-102
+src/application/sandboxOverview.ts
+  s_d673e2d43fe02e::t_a4fa83aa64e304 1-22
+src/infrastructure/storage/supabaseFileStorage.ts
+  s_d673e2d43fe02e::t_1d000bb0f43179 1-18,20-23,25-30,32-45
+  s_d673e2d43fe02e::t_d3068be1ff4b77 19,24,31
+src/domain/templates/cdsco/module2.ts
+  s_d673e2d43fe02e::t_d3ef8ca424533f 1-173
+src/infrastructure/session/signedValue.ts
+  s_d673e2d43fe02e::t_b6513e29dea962 1-45
+src/infrastructure/container.ts
+  s_d673e2d43fe02e::t_0e1ede5be9fee1 1-45
+src/domain/documentStatus.test.ts
+  s_d673e2d43fe02e::t_1d51be8f0f5800 1-35
+src/domain/templateStructure/plan.ts
+  s_d673e2d43fe02e::t_e5e9efe6320b40 1-98
+supabase/.gitignore
+  s_d673e2d43fe02e::t_cd0b5792e56782 1-8
+src/domain/templateStructure/template.ts
+  s_d673e2d43fe02e::t_35fdd84cd56b96 1-83
+src/domain/templates/cdsco/module4and5.ts
+  s_d673e2d43fe02e::t_dd60bf8d476a35 1-43
+src/infrastructure/session/demoSession.ts
+  s_d673e2d43fe02e::t_6a298706853dab 1-66
+src/application/ensureSandbox.ts
+  s_d673e2d43fe02e::t_eaa7a9858a9c7c 1
+  s_d673e2d43fe02e::t_a4fa83aa64e304 5-6,15-16
+  s_d673e2d43fe02e::t_6baaf9401bf066 2-4,7-14,17-20
+src/application/demo/seedDemoSandbox.ts
+  s_d673e2d43fe02e::t_eaa7a9858a9c7c 10-16
+  s_d673e2d43fe02e::t_83b4b2608c736a 1-9,17-77
+src/app/passcode/page.tsx
+  s_d673e2d43fe02e::t_1e152ef967c333 1-18
+src/domain/dossier.ts
+  s_d673e2d43fe02e::t_5079f4aaf639fe 1-75
+src/domain/templateStructure/generateTemplateStructure.test.ts
+  s_d673e2d43fe02e::t_1d51be8f0f5800 1-136
+src/infrastructure/db/client.ts
+  s_d673e2d43fe02e::t_f637550c0e4ce5 1-14
+drizzle/0000_initial_schema.sql
+  s_d673e2d43fe02e::t_226fbed708f2df 1-118
+src/domain/templateStructure/generateTemplateStructure.ts
+  s_d673e2d43fe02e::t_38cd896fb1a6d3 1-86
+src/application/ports.ts
+  s_d673e2d43fe02e::t_a4fa83aa64e304 10-16
+  s_d673e2d43fe02e::t_585e1ee9a4d20d 1-9,17-19,25-80
+  s_d673e2d43fe02e::t_eaa7a9858a9c7c 20-24
+src/app/layout.tsx
+  s_d673e2d43fe02e::t_1e152ef967c333 16-17
+  s_d673e2d43fe02e::t_7b859d9d0b37c7 1-15,18-34
+src/app/page.tsx
+  s_d673e2d43fe02e::t_1e152ef967c333 1-65
+  s_d673e2d43fe02e::t_15da7481e6761f 66-67
+drizzle/meta/0000_snapshot.json
+  s_d673e2d43fe02e::t_dc901440adcbcb 1-882
+drizzle/meta/_journal.json
+  s_d673e2d43fe02e::t_c35db7b2adb10c 1-13
+eslint.config.mjs
+  s_d673e2d43fe02e::t_ae60b022dc3f9e 1-25
+pnpm-lock.yaml
+  s_d673e2d43fe02e::t_dec895cc97f8e9 1-3753
+postcss.config.mjs
+  s_d673e2d43fe02e::t_de9802924be896 1-5
+tsconfig.json
+  s_d673e2d43fe02e::t_7b7d04bb13baed 1-27
+GLOSSARY.md
+  s_d673e2d43fe02e::t_99813901b4e0b1 1-109
+docs/adr/0001-vercel-hosting-no-headless-browser.md
+  s_d673e2d43fe02e::t_ae9f8e5ef136ed 1-30
+docs/build-plan.md
+  s_d673e2d43fe02e::t_95f0f434e2d6ca 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "67224f4c851a77ad6bded21c923a8eb09604c459",
+  "prompts": {},
+  "sessions": {
+    "s_d673e2d43fe02e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0681837a-2f8b-44b6-a41a-96fd1771728f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
