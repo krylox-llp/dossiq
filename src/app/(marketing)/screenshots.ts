@@ -1,7 +1,7 @@
-/** Product screenshots in /public/screenshots (captured from the app with the WHO model dossier demo data), with their pixel sizes. */
+/** Product screenshots in /public/screenshots, captured at 2x as the demo user (WHO model dossier data), with their pixel sizes. */
 export const SCREENSHOTS = {
-  dashboard: { src: "/screenshots/dashboard.jpg", width: 1170, height: 630 },
-  wizard: { src: "/screenshots/wizard.jpg", width: 906, height: 497 },
-  workspace: { src: "/screenshots/workspace.jpg", width: 1560, height: 758 },
-  "pdf-viewer": { src: "/screenshots/pdf-viewer.jpg", width: 1560, height: 758 },
+  dashboard: { src: "/screenshots/dashboard.jpg", width: 2320, height: 1150 },
+  wizard: { src: "/screenshots/wizard.jpg", width: 1975, height: 1082 },
+  workspace: { src: "/screenshots/workspace.jpg", width: 2880, height: 1800 },
+  "pdf-viewer": { src: "/screenshots/pdf-viewer.jpg", width: 2880, height: 1800 },
 } as const;

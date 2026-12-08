@@ -19,7 +19,7 @@ export function Screenshot({
   return (
     <figure>
       <div className="overflow-hidden rounded-xl border border-hairline bg-white shadow-[0_0_0_1px_var(--color-hairline),0_24px_60px_-20px_hsla(214,60%,25%,0.35)]">
-        <Image src={src} alt={alt} width={width} height={height} priority={priority} sizes="(min-width: 1152px) 760px, 100vw" className="h-auto w-full" />
+        <Image src={src} alt={alt} width={width} height={height} priority={priority} quality={90} sizes="(min-width: 1152px) 760px, 100vw" className="h-auto w-full" />
       </div>
       {caption && <figcaption className="mt-3 text-center text-sm text-muted">{caption}</figcaption>}
     </figure>
