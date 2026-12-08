@@ -1,0 +1,377 @@
+src/app/(app)/_components/AttentionList.tsx
+  s_58311f91ad568e::t_09c334ad1384d7 2,4-5,11-17,23-26,28,30-31,46-47,49-50
+  s_58311f91ad568e::t_b0af23eb5b59f9 1,33-43
+  s_58311f91ad568e::t_a0167f83fa845e 3,6-10,18-22,27,29,32,44-45,48
+drizzle/0002_lush_human_cannonball.sql
+  s_58311f91ad568e::t_327b6ae5b25dd5 1-2
+src/domain/workspace/reconcile.ts
+  s_58311f91ad568e::t_8b268b3b1cf52b 1-120
+  s_58311f91ad568e::t_a9911f1e74b370 121-161
+src/app/(workspace)/dossiers/[dossierId]/_components/UserMenu.tsx
+  s_58311f91ad568e::t_3080681b578c13 1-54
+eslint.config.mjs
+  s_58311f91ad568e::t_eff262643d2dc1 18
+src/domain/dashboard/summariseDashboard.test.ts
+  s_58311f91ad568e::t_7e0a1c9a4e1acc 1-175
+src/app/(app)/dossiers/new/schema.ts
+  s_58311f91ad568e::t_ae901e1f057b7f 1-26
+  s_58311f91ad568e::t_920a44610b7265 27-39
+src/app/(app)/_components/Card.tsx
+  s_58311f91ad568e::t_a0167f83fa845e 1-2,5,10,14-16,19
+  s_58311f91ad568e::t_09c334ad1384d7 3-4,6-9,11-13,17-18,20-24
+src/domain/templates/cdsco/module4and5.ts
+  s_58311f91ad568e::t_a3155d936792df 1-43
+src/domain/workspace/workspace.test.ts
+  s_58311f91ad568e::t_9d6ed233c1d93f 1-33,36,38-52,54-79
+  s_58311f91ad568e::t_f13f042e9ccde8 34-35,37,53
+src/infrastructure/auth/serverAuth.ts
+  s_58311f91ad568e::t_ae901e1f057b7f 28-41
+src/infrastructure/db/drizzleDossierRepository.ts
+  s_58311f91ad568e::t_b32eea3c62667b 1-12,281-398,412-448
+  s_58311f91ad568e::t_eaf824a9b41731 13-14,122,131,134-135,148,152,154-157,164-173,205-219,221-234,236-279,449-456,458-459
+  s_58311f91ad568e::t_cb34ac277d52fe 15-21,26-34,36-51,53-70,72-106,108-121,123-130,132-133,136-145,150-151,158-161,174-175,177-181,183-187,189-191,193-195,197-199,202-204,280,460-461
+  s_58311f91ad568e::t_bc872a6c32a698 22-25,35,52,71,107,163,182,220,235,457
+  s_58311f91ad568e::t_96c3982f073184 146-147,149,162
+  s_58311f91ad568e::t_75164c3450dd1b 153,176,188,192,196
+  s_58311f91ad568e::t_7e6a64563e8ee7 399-411
+  s_58311f91ad568e::t_c4a3c4827e96a5 200-201
+src/app/(workspace)/dossiers/[dossierId]/_components/EditorWorkspace.tsx
+  s_58311f91ad568e::t_87b4501d7e0126 4,129-134
+  s_58311f91ad568e::t_51dee7082f5776 5,19,52,59,61-76,93-98,103,105-121,173,175,185
+  s_58311f91ad568e::t_eb0d0232040fc6 180
+  s_58311f91ad568e::t_3a75e75ca1da17 1-3,20-21,39-41,45-47,49,53-56,60,92,99-102,122-128,135-146,151-171,184,186-191
+  s_58311f91ad568e::t_9ef453ff68b581 8-15,17-18,24-25,29,31-37,51,58,172,174,177-179,181-182
+  s_58311f91ad568e::t_12e69ceebf76cf 6-7,16,22-23,26-28,30,38,42-44,48,50,57,77-91,104,147-150,176,183
+README.md
+  s_58311f91ad568e::t_327b6ae5b25dd5 42
+  s_58311f91ad568e::t_d18cfd08e63988 1,3
+drizzle/0003_workable_phantom_reporter.sql
+  s_58311f91ad568e::t_d8a524710fea2d 1-9
+src/domain/workspace/workspace.ts
+  s_58311f91ad568e::t_f13f042e9ccde8 1,25-26,80,82-83,90
+  s_58311f91ad568e::t_03bb1b41ade566 2-24,27-79,81,84-89,91-123,127-131,133-134
+  s_58311f91ad568e::t_58088bbb81b1bf 124-126,132
+src/app/(app)/_components/DossierActionsMenu.tsx
+  s_58311f91ad568e::t_3e8c686962532b 1-109
+src/domain/templates/index.ts
+  s_58311f91ad568e::t_a3155d936792df 1-17
+src/app/(workspace)/dossiers/[dossierId]/_components/DocumentPane.tsx
+  s_58311f91ad568e::t_9ef453ff68b581 12,32,36,38,128-132,136,142-143,155-164
+  s_58311f91ad568e::t_2aa42f3cb489c5 133-135,137-141
+  s_58311f91ad568e::t_c2a35d130f6799 1-11,13-31,33-35,37,39-123,125-127,144-154,165-197
+  s_58311f91ad568e::t_51dee7082f5776 124
+src/app/login/page.tsx
+  s_58311f91ad568e::t_c099b072b9770d 12-15,63,79-80
+  s_58311f91ad568e::t_7b85c116b2f7a6 72-78,81-90
+  s_58311f91ad568e::t_b0af23eb5b59f9 7-8
+  s_58311f91ad568e::t_e7167e02ae26c7 16-17,32,66,70,91,97-102,106-110,112-123
+  s_58311f91ad568e::t_63216095e8c258 69
+  s_58311f91ad568e::t_cb76b8ef3ce5ed 11,28-31,33-37,39-62,64-65,67-68,71,93-96,103-105,111
+  s_58311f91ad568e::t_79f12204aa8a03 38
+src/app/(app)/dossiers/new/NewDossierWizard.tsx
+  s_58311f91ad568e::t_e7c2e0d1d41390 4-8,12,39-40,42,57,59,67-88,130-133,135-139,142,158-164,204-207,214,310,358-363,377-381,395,471,501-507,566-662
+  s_58311f91ad568e::t_adb698731b808f 1-3,9-11,13-38,41,43-56,58,60-66,89-129,134,140-141,143-157,165-203,208-213,215-309,311-357,364-376,382-394,396-470,472-500,508-565,663-665
+src/app/(workspace)/dossiers/[dossierId]/_components/SectionTree.tsx
+  s_58311f91ad568e::t_48b72f8e313fd6 1-2,4-110,112-120,125-135,137-138,151-152
+  s_58311f91ad568e::t_9ef453ff68b581 111,121-124
+  s_58311f91ad568e::t_b0af23eb5b59f9 3,136,139-150
+src/app/layout.tsx
+  s_58311f91ad568e::t_ed416773222db6 16
+  s_58311f91ad568e::t_d18cfd08e63988 17
+  s_58311f91ad568e::t_dfada49fa8314e 2,5-6,28
+src/domain/templateStructure/generateTemplateStructure.ts
+  s_58311f91ad568e::t_a3155d936792df 1-29,65-70,72-75,77-97,103,105-116,118-136
+  s_58311f91ad568e::t_80e828d950cecf 30-64,71,76,98-102,104,117
+src/app/(app)/page.tsx
+  s_58311f91ad568e::t_aa2d1e06e4940a 1,49-51,57
+  s_58311f91ad568e::t_3fbd8b8ca01abc 2-4,6,8,11-12,15-17,20,23-25,28-31,33,37,39-48,52,54-56,58-62,67,71-73
+  s_58311f91ad568e::t_87b4501d7e0126 7,13-14,26-27
+  s_58311f91ad568e::t_a0167f83fa845e 5,18-19,21-22,32,34-36,38,53,63-66
+  s_58311f91ad568e::t_b0af23eb5b59f9 9-10,68-70
+src/domain/templates/cdsco/module2.ts
+  s_58311f91ad568e::t_a3155d936792df 1-173
+drizzle.config.ts
+  s_58311f91ad568e::t_67e52de07a19f4 1-13
+src/app/(workspace)/dossiers/[dossierId]/_components/placeholderNode.test.ts
+  s_58311f91ad568e::t_bfc4a0ef9045bf 1-24,48
+  s_58311f91ad568e::t_e1a068151f93d3 25,36-47
+  s_58311f91ad568e::t_1f5f60fe2b2745 26-35
+src/app/(app)/_components/TrashedNotice.tsx
+  s_58311f91ad568e::t_87b4501d7e0126 1-35
+src/domain/templateStructure/plan.ts
+  s_58311f91ad568e::t_a3155d936792df 1-114
+src/application/pdfDocuments.test.ts
+  s_58311f91ad568e::t_d8a524710fea2d 52
+  s_58311f91ad568e::t_1cd7639bd15f37 1-29,31-51,53-116,124-136
+  s_58311f91ad568e::t_2afabd8d969353 30
+  s_58311f91ad568e::t_61cb1021f91b20 117-123
+src/application/dossierAdmin.test.ts
+  s_58311f91ad568e::t_582c543abd7e5e 1-28,30-112,114-115
+  s_58311f91ad568e::t_2afabd8d969353 29,113
+src/infrastructure/config/serverEnv.ts
+  s_58311f91ad568e::t_ab5912d34c04f1 6-9,17-22
+  s_58311f91ad568e::t_24a102ec7ed8a8 1-5,10-16,23-24
+src/domain/dashboard/model.ts
+  s_58311f91ad568e::t_7688f4a2973f6f 6-7,9-10
+  s_58311f91ad568e::t_f13f042e9ccde8 59-67
+  s_58311f91ad568e::t_c7f43e278b06e9 1-5,8,11-58,68-88
+src/app/not-found.tsx
+  s_58311f91ad568e::t_c099b072b9770d 1-20
+src/application/dossiers.test.ts
+  s_58311f91ad568e::t_96c3982f073184 98-106
+  s_58311f91ad568e::t_b78215246f1eea 2-5,9-10,12-22,24,26-28,41,43-49,52-69,72,76-78,82-83,88-89,94-97,107-108
+  s_58311f91ad568e::t_e728237e4e1cd7 50-51
+  s_58311f91ad568e::t_2971059ca1b8d5 1,6,23,29-40,70-71,73-75,79-81,84-87,90-93
+  s_58311f91ad568e::t_b57b65f1b8a982 7-8,11,25
+  s_58311f91ad568e::t_211ddcfb5f20bb 42
+drizzle/0004_careless_slipstream.sql
+  s_58311f91ad568e::t_af02d2d9c43963 1-4
+src/infrastructure/storage/supabasePdfStorage.ts
+  s_58311f91ad568e::t_2afabd8d969353 49-74
+  s_58311f91ad568e::t_fb53406e523dd1 1-48,75-84
+src/app/(workspace)/dossiers/[dossierId]/_components/placeholderNode.ts
+  s_58311f91ad568e::t_b2d09f47e2d242 1-43
+src/infrastructure/net/safePdfFetcher.test.ts
+  s_58311f91ad568e::t_fb53406e523dd1 1-26
+next.config.ts
+  s_58311f91ad568e::t_a1047e1aff6709 7-8
+src/domain/templateStructure/generateTemplateStructure.test.ts
+  s_58311f91ad568e::t_a3155d936792df 1-136
+src/domain/ids.ts
+  s_58311f91ad568e::t_a3155d936792df 1-21
+src/infrastructure/auth/safeRedirectPath.ts
+  s_58311f91ad568e::t_d18cfd08e63988 8
+src/app/globals.css
+  s_58311f91ad568e::t_327b6ae5b25dd5 31,45-74
+  s_58311f91ad568e::t_79c6c406c67e85 32,34,36-43
+  s_58311f91ad568e::t_b2d09f47e2d242 44
+  s_58311f91ad568e::t_dfada49fa8314e 4-6,12-23,30,33,35
+src/infrastructure/net/safePdfFetcher.ts
+  s_58311f91ad568e::t_fb53406e523dd1 1-108
+src/app/(workspace)/dossiers/[dossierId]/_components/Toolbar.tsx
+  s_58311f91ad568e::t_40008accc186ec 1-169
+drizzle/0001_hesitant_exiles.sql
+  s_58311f91ad568e::t_4140c1312c2696 1-2
+src/domain/templateStructure/template.ts
+  s_58311f91ad568e::t_a3155d936792df 1-84
+src/app/(workspace)/dossiers/[dossierId]/actions.ts
+  s_58311f91ad568e::t_b2d09f47e2d242 1-3,6,8-14,30-50,123-124
+  s_58311f91ad568e::t_5cf71040f5f98c 7,15-29
+  s_58311f91ad568e::t_61cb1021f91b20 4-5,51-101,103-122
+  s_58311f91ad568e::t_eb0d0232040fc6 102
+src/app/icon.svg
+  s_58311f91ad568e::t_c099b072b9770d 1
+src/app/(app)/loading.tsx
+  s_58311f91ad568e::t_3fbd8b8ca01abc 1-2,4,6,12-15
+  s_58311f91ad568e::t_a0167f83fa845e 3,5,7-11
+src/infrastructure/db/schema.ts
+  s_58311f91ad568e::t_67e52de07a19f4 1-10,12-16,18-58,61,64-86,89-91,93-110,120-126,132-155
+  s_58311f91ad568e::t_d8a524710fea2d 17,111,113-119,127-131
+  s_58311f91ad568e::t_75164c3450dd1b 112
+  s_58311f91ad568e::t_af02d2d9c43963 11,59-60,62-63,87-88,92
+src/infrastructure/db/client.ts
+  s_58311f91ad568e::t_67e52de07a19f4 1-16
+src/infrastructure/db/drizzleDashboardSource.ts
+  s_58311f91ad568e::t_493947d2df8a07 2-29,31-100
+  s_58311f91ad568e::t_bc872a6c32a698 1,30
+src/domain/dashboard/summariseDashboard.ts
+  s_58311f91ad568e::t_b0af23eb5b59f9 69-70,188-189
+  s_58311f91ad568e::t_12fbc7e24d2942 18-19
+  s_58311f91ad568e::t_2acac5c695987a 1-17,20-68,71-187,190-216
+src/infrastructure/auth/supabaseAuthClient.ts
+  s_58311f91ad568e::t_eda896805fac3a 18-24,31-32
+src/app/(app)/_components/ActivityFeed.tsx
+  s_58311f91ad568e::t_b0af23eb5b59f9 1,25-34
+  s_58311f91ad568e::t_09c334ad1384d7 2-3,6-12,15-18,20,22-24,35-38,40-41
+  s_58311f91ad568e::t_a0167f83fa845e 4-5,19,21,39
+  s_58311f91ad568e::t_f13f042e9ccde8 13-14
+src/app/(workspace)/dossiers/[dossierId]/_components/AssistantPanel.tsx
+  s_58311f91ad568e::t_51dee7082f5776 7,34,57-63,71-81
+  s_58311f91ad568e::t_13ed5461131800 1-6,8-33,35-56,64-70,82-189
+src/application/dossierAdmin.ts
+  s_58311f91ad568e::t_ead15308499fe7 1-5,7-91,94-122
+  s_58311f91ad568e::t_2afabd8d969353 6,92-93
+src/app/(workspace)/dossiers/[dossierId]/not-found.tsx
+  s_58311f91ad568e::t_e69cb29af1a58f 1-15
+drizzle/0000_spotty_bill_hollister.sql
+  s_58311f91ad568e::t_67e52de07a19f4 1-73
+src/domain/dossier.ts
+  s_58311f91ad568e::t_a3155d936792df 1-79
+src/application/ports.ts
+  s_58311f91ad568e::t_3868d379a85e33 2,8,52,54-56,58,62-85,102-108,121-129,132-144
+  s_58311f91ad568e::t_e7e7ea93a0d31e 3-4,9-19,21-23,44-47,51,53,59-61,87,89-90,92-100,145-158
+  s_58311f91ad568e::t_ead15308499fe7 6-7,20,24-43,109-118
+  s_58311f91ad568e::t_96c3982f073184 48-50
+  s_58311f91ad568e::t_9b673566398d1b 1,5,57,86,88,91,101
+  s_58311f91ad568e::t_2afabd8d969353 119-120,130-131
+src/app/(workspace)/dossiers/[dossierId]/_components/workspaceUi.tsx
+  s_58311f91ad568e::t_3080681b578c13 1-26
+src/domain/documentStatus.ts
+  s_58311f91ad568e::t_a3155d936792df 1-76
+src/app/(workspace)/dossiers/[dossierId]/_components/TopBar.tsx
+  s_58311f91ad568e::t_3080681b578c13 1-2,4-7,9-15,17-23,29-42,44-60,63-81
+  s_58311f91ad568e::t_1d991f02634c77 3,8,16,24-28,43,61-62,82-84
+src/domain/templates/cdsco/module3.ts
+  s_58311f91ad568e::t_a3155d936792df 1-202
+.env.example
+  s_58311f91ad568e::t_c63449a33eaecb 4-5
+src/domain/documents/pdf.ts
+  s_58311f91ad568e::t_2afabd8d969353 53-57
+  s_58311f91ad568e::t_5b7604407e4b93 34,38-39
+  s_58311f91ad568e::t_9dbafe5278205b 1-33,35-37,40-52,58-82
+src/app/(app)/dossiers/[dossierId]/edit/page.tsx
+  s_58311f91ad568e::t_3e8c686962532b 1-7,9-44
+  s_58311f91ad568e::t_b0af23eb5b59f9 8
+src/app/(app)/trash/TrashActions.tsx
+  s_58311f91ad568e::t_b09df5e43001d8 1-99
+src/domain/draftContent.ts
+  s_58311f91ad568e::t_9b673566398d1b 2-4,105-139
+  s_58311f91ad568e::t_de3a9a3377d3e4 103-104,140
+  s_58311f91ad568e::t_a3155d936792df 1,5-102
+src/app/(workspace)/dossiers/[dossierId]/page.tsx
+  s_58311f91ad568e::t_7991617336f4ff 7-8,52-54,56-57,60-62,64,75-76,84
+  s_58311f91ad568e::t_ad462a34c54561 55,58-59,63,65-74,85
+  s_58311f91ad568e::t_e69cb29af1a58f 2,4-5,9-13,16,20,22,24-25,35,51,77-83,87-89
+  s_58311f91ad568e::t_ed416773222db6 1,3,6,14-15,17-19,21,23,26-34,36-50,86
+src/domain/templateStructure/templateTokens.ts
+  s_58311f91ad568e::t_a3155d936792df 1-53
+src/app/(app)/layout.tsx
+  s_58311f91ad568e::t_8e40fbae577ecc 1-4,6,8,10-14,19-21,23,29,41,43,52,68-69,71-73
+  s_58311f91ad568e::t_3e8c686962532b 7,31
+  s_58311f91ad568e::t_6d3038bce5fa13 9,15-18,22,24-28,30,32-40,42,44-51,53-55,57-59,63-67,70
+  s_58311f91ad568e::t_a3bc70e5bbb9ae 5
+  s_58311f91ad568e::t_2aa42f3cb489c5 56,60-62
+src/app/(app)/trash/page.tsx
+  s_58311f91ad568e::t_b0af23eb5b59f9 5-6
+  s_58311f91ad568e::t_b09df5e43001d8 1-4,7-41
+src/app/(app)/_components/DossierTable.tsx
+  s_58311f91ad568e::t_87b4501d7e0126 4,18,26-28,69-71
+  s_58311f91ad568e::t_a0167f83fa845e 2-3,5-17,19-25,29-37,41-68,72-81
+  s_58311f91ad568e::t_aa2d1e06e4940a 1,38-40
+src/app/error.tsx
+  s_58311f91ad568e::t_c099b072b9770d 1-25
+src/app/BrandMark.tsx
+  s_58311f91ad568e::t_8b17f8bdca1f54 1,4-12
+src/app/login/GoogleSignInButton.tsx
+  s_58311f91ad568e::t_17a9019e2f68d1 12,33-34,36-38
+  s_58311f91ad568e::t_7b85c116b2f7a6 13,15-17,35,44
+  s_58311f91ad568e::t_1179dd2b17914d 18-19,39-41
+src/application/pdfDocuments.ts
+  s_58311f91ad568e::t_3868d379a85e33 1-84,90-113
+  s_58311f91ad568e::t_61cb1021f91b20 85-89
+src/app/(workspace)/dossiers/[dossierId]/_components/PdfPicker.tsx
+  s_58311f91ad568e::t_2bc8a4f0c8ce49 3,9-20,54-55
+  s_58311f91ad568e::t_fe3276d4b5894e 1-2,4-8,21-53,56-173
+src/app/(app)/dossiers/actions.ts
+  s_58311f91ad568e::t_920a44610b7265 1-3,5-12,16,18,20-31,33-42,44-87
+  s_58311f91ad568e::t_e66552106e6bec 4,13-15,17,19,32,43
+src/app/(workspace)/dossiers/[dossierId]/error.tsx
+  s_58311f91ad568e::t_c099b072b9770d 1-25
+src/application/testing/inMemoryDossiers.ts
+  s_58311f91ad568e::t_b57b65f1b8a982 1-2,14-25,34-77,141-167
+  s_58311f91ad568e::t_582c543abd7e5e 3-13,26-33,78-136,138-139
+  s_58311f91ad568e::t_2afabd8d969353 137,140
+src/app/(app)/dossiers/new/actions.ts
+  s_58311f91ad568e::t_ae901e1f057b7f 1-26
+src/domain/document.ts
+  s_58311f91ad568e::t_a3155d936792df 1-16
+src/app/(workspace)/dossiers/[dossierId]/_components/EmptySectionPane.tsx
+  s_58311f91ad568e::t_51dee7082f5776 34
+  s_58311f91ad568e::t_9ef453ff68b581 1-33,35-65
+src/application/getDashboard.ts
+  s_58311f91ad568e::t_391f0a00fd0cbb 1-18
+src/app/(app)/_components/NavLinks.tsx
+  s_58311f91ad568e::t_2aa42f3cb489c5 20,23
+  s_58311f91ad568e::t_3e8c686962532b 1-19,21-22,24-43
+.gitignore
+  s_58311f91ad568e::t_e3013a748cbc7e 18
+  s_58311f91ad568e::t_0a12ac57e75584 47
+src/app/(app)/_components/StatTiles.tsx
+  s_58311f91ad568e::t_09c334ad1384d7 1-2,4-5,10-11,13,17-21
+  s_58311f91ad568e::t_a0167f83fa845e 3,6-9,12,14-16
+src/app/(app)/_components/format.ts
+  s_58311f91ad568e::t_eda896805fac3a 1-36
+docs/plans/dashboard.md
+  s_58311f91ad568e::t_3f8ddd71883850 1-75,77
+  s_58311f91ad568e::t_a1047e1aff6709 76,78-80
+src/application/dossiers.ts
+  s_58311f91ad568e::t_7476c920b7399d 1-2,4-6,8-21,23-26,33-51,59-60,63,72,74-78,80-85,90,104-105
+  s_58311f91ad568e::t_ead15308499fe7 22,27-32
+  s_58311f91ad568e::t_f7c6c41e197270 55-56
+  s_58311f91ad568e::t_9b673566398d1b 3,7,52-54,57-58,61-62,64-71,73,79
+  s_58311f91ad568e::t_96c3982f073184 86-89,91-103
+src/infrastructure/assistant/stubAssistant.ts
+  s_58311f91ad568e::t_24a102ec7ed8a8 1-45
+src/infrastructure/container.ts
+  s_58311f91ad568e::t_ab5912d34c04f1 2,6,14-15,22-23,25-30,38-39
+  s_58311f91ad568e::t_79227f1aa84eea 3,37
+  s_58311f91ad568e::t_75164c3450dd1b 4,35
+  s_58311f91ad568e::t_24a102ec7ed8a8 8-13,24,32-34,45-46,49-50
+  s_58311f91ad568e::t_96c3982f073184 36
+  s_58311f91ad568e::t_1d919c22cf46d6 1,5,16,20-21,31,40-44,47-48,51
+  s_58311f91ad568e::t_a3bc70e5bbb9ae 7,17-19
+src/app/(app)/_components/format.test.ts
+  s_58311f91ad568e::t_ba285ef8cba391 2,20
+  s_58311f91ad568e::t_eda896805fac3a 1,3-19,21-26
+src/app/(app)/error.tsx
+  s_58311f91ad568e::t_3fbd8b8ca01abc 1-6,10-12,14-20
+  s_58311f91ad568e::t_a0167f83fa845e 7-9,13
+src/app/(workspace)/dossiers/[dossierId]/_components/PdfPane.tsx
+  s_58311f91ad568e::t_51dee7082f5776 43
+  s_58311f91ad568e::t_14b8a8c76d5746 1-5,7-32,34-42,44-107
+  s_58311f91ad568e::t_eb0d0232040fc6 6,33
+package.json
+  s_58311f91ad568e::t_d18cfd08e63988 2
+  s_58311f91ad568e::t_bfc4a0ef9045bf 41
+  s_58311f91ad568e::t_5a2dcd332da172 23,25,37-38,43
+  s_58311f91ad568e::t_67e52de07a19f4 11-13
+  s_58311f91ad568e::t_dd0aec39fe8e8a 18-22
+src/domain/templates/cdsco/module1.ts
+  s_58311f91ad568e::t_a3155d936792df 1-144
+src/domain/templateStructure/plan.test.ts
+  s_58311f91ad568e::t_a3155d936792df 1-53
+src/domain/documents/pdf.test.ts
+  s_58311f91ad568e::t_9dbafe5278205b 1-48
+src/domain/draftContent.test.ts
+  s_58311f91ad568e::t_a3155d936792df 1,11-48
+  s_58311f91ad568e::t_de3a9a3377d3e4 49,68-69
+  s_58311f91ad568e::t_9b673566398d1b 2-10,50-67
+src/app/(app)/dossiers/new/page.tsx
+  s_58311f91ad568e::t_b7a99375ba509f 1-3,6-22
+  s_58311f91ad568e::t_b0af23eb5b59f9 4-5
+tsconfig.json
+  s_58311f91ad568e::t_8abd9f78377f4e 4-8,26-28,31-41
+src/domain/workspace/reconcile.test.ts
+  s_58311f91ad568e::t_a9911f1e74b370 5,80-98
+  s_58311f91ad568e::t_8b268b3b1cf52b 1-4,6-79,99-100
+drizzle/meta/0000_snapshot.json
+  s_58311f91ad568e::t_ac007c5bfead20 1-503
+drizzle/meta/0001_snapshot.json
+  s_58311f91ad568e::t_08d74965b2025f 1-516
+drizzle/meta/0002_snapshot.json
+  s_58311f91ad568e::t_c5add00b6a7af4 1-503
+drizzle/meta/0003_snapshot.json
+  s_58311f91ad568e::t_a7eadbcf9c0efe 1-542
+drizzle/meta/0004_snapshot.json
+  s_58311f91ad568e::t_1bfa659724ec26 1-569
+drizzle/meta/_journal.json
+  s_58311f91ad568e::t_0dfb2157be9577 1-41
+pnpm-lock.yaml
+  s_58311f91ad568e::t_1d97455c302f21 17-34,38-40,69-74,81-83,87-89,95,103-105,109-116,129-134,147-152,165-170,183-188,201-206,219-224,237-242,255-260,273-278,291-296,309-314,327-332,345-350,363-368,381-386,399-404,429-434,459-464,489-494,507-512,525-530,543-548,599-616,1126-1281,1308-1310,1597-1602,1614-1616,1679-1682,1712-1714,1738-1840,1852-1855,1895-1899,2045-2048,2178-2181,2206-2211,2247-2249,2286-2288,2349-2357,2459-2461,2476-2479,2585-2587,2604-2609,2651-2654,2662-2700,2749-2751,2767-2770,2833-2839,2937-2943,2948-2955,2976-2980,3013-3016,3023-3027,3101-3119,3150-3156,3168-3169,3175-3184,3191-3193,3200-3202,3209-3211,3218-3220,3227-3229,3236-3238,3245-3247,3254-3256,3263-3265,3272-3274,3281-3283,3290-3292,3299-3301,3308-3310,3317-3319,3326-3328,3341-3343,3356-3358,3371-3373,3380-3382,3389-3391,3398-3400,3453-3468,3839-4016,4042-4043,4354-4361,4375-4376,4437-4443,4470-4471,4494-4506,4520-4521,4635-4659,4927-4928,5063-5068,5088-5094,5139-5140,5174-5175,5238-5260,5342-5343,5356-5357,5475-5476,5496-5503,5534-5535,5544-5617,5698-5699,5723-5726,5827-5833,5934-5939,5944-5951,5973-5978,6027-6028,6059-6062,6099,6126,6141-6158,6211-6214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cdaca61297b3e213ffefe2b887b03bda8d73c5a1",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
