@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { DossierActionsMenu } from "@/app/(app)/_components/DossierActionsMenu";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -91,7 +92,7 @@ export function EditorWorkspace({
 
   const path = selectedSectionId ? sectionPath(sections, selectedSectionId) : [];
   const breadcrumb: Crumb[] = [
-    { label: "Dossiers", href: "/" },
+    { label: "Dossiers", href: DASHBOARD_PATH },
     { label: dossier.productName, href: `/dossiers/${dossier.id}` },
     ...path.map((section) => ({ label: sectionLabel(section) })),
   ];

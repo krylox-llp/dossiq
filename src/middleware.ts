@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAuthClient, signedInUser } from "@/infrastructure/auth/supabaseAuthClient";
 
 const LOGIN_PATH = "/login";
-const PUBLIC_PATHS = new Set([LOGIN_PATH, "/auth/callback"]);
+/** The landing page and the sign-in flow are open to everyone. */
+const PUBLIC_PATHS = new Set(["/", LOGIN_PATH, "/auth/callback"]);
 
 /**
  * 1. Refreshes the Supabase Auth session on every request, writing renewed
@@ -34,5 +35,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|svg|ico)$).*)"],
+  // Static files (public images such as the landing page screenshots) never need a session.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico)$).*)"],
 };

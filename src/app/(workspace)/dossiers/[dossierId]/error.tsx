@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { useEffect } from "react";
 
@@ -15,7 +16,7 @@ export default function DossierError({ error, reset }: { error: Error & { digest
           <button type="button" onClick={reset} className="h-9 rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover">
             Try again
           </button>
-          <Link href="/" className="inline-flex h-9 items-center rounded-md border border-slate-300 px-4 text-sm font-medium text-body hover:bg-slate-50">
+          <Link href={DASHBOARD_PATH} className="inline-flex h-9 items-center rounded-md border border-slate-300 px-4 text-sm font-medium text-body hover:bg-slate-50">
             Go to dashboard
           </Link>
         </div>

@@ -1,3 +1,4 @@
+import { DASHBOARD_PATH } from "@/app/routes";
 import { redirect } from "next/navigation";
 import { BrandMark } from "@/app/BrandMark";
 import { safeRedirectPath } from "@/infrastructure/auth/safeRedirectPath";
@@ -12,7 +13,7 @@ const ASSURANCES = [
   "CTD Modules 1–5 laid out for you",
   "Draft in the app or attach PDFs",
   "AI Assistant for every section",
-  "Built for CDSCO submissions",
+  "Templates per regulatory authority",
 ] as const;
 
 export default async function LoginPage({
@@ -21,7 +22,7 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string; error?: string }>;
 }) {
   const { next, error } = await searchParams;
-  const destination = safeRedirectPath(next);
+  const destination = safeRedirectPath(next, DASHBOARD_PATH);
   if (await currentUser()) redirect(destination);
 
   return (

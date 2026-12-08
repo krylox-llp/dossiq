@@ -1,5 +1,6 @@
 "use server";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { safeRedirectPath } from "@/infrastructure/auth/safeRedirectPath";
@@ -10,7 +11,7 @@ export async function signInWithGoogle(form: FormData): Promise<void> {
   const origin = (await headers()).get("origin");
   if (!origin) redirect("/login?error=oauth");
 
-  const next = safeRedirectPath(String(form.get("next") ?? "/"));
+  const next = safeRedirectPath(String(form.get("next") ?? ""), DASHBOARD_PATH);
   const callback = new URL("/auth/callback", origin);
   callback.searchParams.set("next", next);
 

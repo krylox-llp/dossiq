@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { UserMenu } from "./UserMenu";
 import { useWorkspaceUi } from "./workspaceUi";
@@ -15,12 +16,12 @@ export function TopBar({ children, hasAssistant = false }: { children?: React.Re
 
   return (
     <header className="flex min-w-0 items-center gap-2 border-b border-hairline bg-white px-2 [grid-area:top] sm:gap-3 sm:px-3">
-      <Link href="/" aria-label="Back to dashboard" title="Back to dashboard" className={ICON_BUTTON}>
+      <Link href={DASHBOARD_PATH} aria-label="Back to dashboard" title="Back to dashboard" className={ICON_BUTTON}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m15 18-6-6 6-6" />
         </svg>
       </Link>
-      <Link href="/" aria-label="Dossiq dashboard" className="hidden shrink-0 rounded-sm sm:block">
+      <Link href={DASHBOARD_PATH} aria-label="Dossiq dashboard" className="hidden shrink-0 rounded-sm sm:block">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" className="text-brand">
           <path fill="currentColor" d="M7 2h7.6c.5 0 1 .2 1.4.6l3.4 3.4c.4.4.6.9.6 1.4V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
           <path fill="white" d="M11 10.5h2v2.5h2.5v2H13v2.5h-2V15H8.5v-2H11z" />

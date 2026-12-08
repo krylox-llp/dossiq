@@ -1,3 +1,4 @@
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { BrandMark } from "@/app/BrandMark";
 
@@ -11,7 +12,7 @@ export default function NotFound() {
         <p className="text-sm font-semibold text-brand-text">404</p>
         <h1 className="mt-1 text-lg font-semibold text-ink">Page not found</h1>
         <p className="mt-1 text-sm text-muted">The page may have moved, or the link is wrong.</p>
-        <Link href="/" className="mt-6 inline-flex h-9 items-center rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover">
+        <Link href={DASHBOARD_PATH} className="mt-6 inline-flex h-9 items-center rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand-hover">
           Go to dashboard
         </Link>
       </div>

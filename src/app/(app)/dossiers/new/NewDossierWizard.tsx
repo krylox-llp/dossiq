@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -376,7 +377,7 @@ export function NewDossierWizard(props: WizardProps = {}) {
         <div className="flex items-center justify-between border-t border-hairline px-6 py-4 sm:px-8">
           {step === 0 || (editing && step === 2) ? (
             <Link
-              href={editing ? `/dossiers/${editing.dossierId}` : "/"}
+              href={editing ? `/dossiers/${editing.dossierId}` : DASHBOARD_PATH}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-slate-50 hover:text-ink"
             >
               Cancel

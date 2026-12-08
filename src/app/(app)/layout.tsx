@@ -1,3 +1,4 @@
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { BrandMark } from "@/app/BrandMark";
 import { signOut } from "@/app/login/actions";
@@ -16,7 +17,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-hairline bg-white lg:flex">
         <div className="flex h-14 items-center px-5">
-          <Link href="/" aria-label="Dossiq dashboard" className="rounded-sm">
+          <Link href={DASHBOARD_PATH} aria-label="Dossiq dashboard" className="rounded-sm">
             <BrandMark />
           </Link>
         </div>
@@ -54,7 +55,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
       {/* Mobile top bar */}
       <header className="flex h-14 items-center gap-3 border-b border-hairline bg-white px-4 lg:hidden">
-        <Link href="/" aria-label="Dossiq dashboard" className="rounded-sm">
+        <Link href={DASHBOARD_PATH} aria-label="Dossiq dashboard" className="rounded-sm">
           <BrandMark />
         </Link>
         <nav aria-label="Main" className="ml-auto">

@@ -1,6 +1,6 @@
 "use client";
 
-import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
+import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import { TableKit } from "@tiptap/extension-table";
 import { CharacterCount } from "@tiptap/extensions";
 import StarterKit from "@tiptap/starter-kit";
@@ -117,7 +117,7 @@ export function DocumentPane({
     [editor, document.id],
   );
 
-  const words = useEditorState({ editor, selector: ({ editor: e }) => e?.storage.characterCount.words() ?? 0 });
+  const words = useWordCount(editor);
 
   return (
     <>
@@ -194,4 +194,19 @@ function saveLabel(state: SaveState): string {
     case "error":
       return state.message;
   }
+}
+
+/** Word count, available as soon as the editor is ready (not only after the first edit) and kept current. */
+function useWordCount(editor: Editor | null): number {
+  const [words, setWords] = useState(0);
+  useEffect(() => {
+    if (!editor) return;
+    const count = () => setWords(editor.storage.characterCount.words());
+    count();
+    editor.on("update", count);
+    return () => {
+      editor.off("update", count);
+    };
+  }, [editor]);
+  return words;
 }

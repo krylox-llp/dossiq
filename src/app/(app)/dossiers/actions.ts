@@ -1,5 +1,6 @@
 "use server";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import { revalidatePath } from "next/cache";
 import { ConfirmationMismatchError, EditNeedsConfirmationError, type EditAnswers, type EditImpact } from "@/application/dossierAdmin";
 import { NotFoundError } from "@/application/dossiers";
@@ -44,7 +45,7 @@ export async function saveDossierEdit(dossierId: string, payload: unknown, confi
   try {
     await requireActor();
     await container().dossierAdmin.applyEdit(DEMO_ORGANISATION.id, String(dossierId), edit.answers, confirmedLosingWork === true);
-    revalidatePath("/");
+    revalidatePath(DASHBOARD_PATH);
     return { ok: true };
   } catch (error) {
     if (error instanceof EditNeedsConfirmationError) return { ok: false, error: "Confirm that the listed sections can be deleted." };
@@ -56,7 +57,7 @@ export async function trashDossier(dossierId: string): Promise<Result> {
   try {
     await requireActor();
     if (!(await container().dossierAdmin.trash(DEMO_ORGANISATION.id, String(dossierId)))) return { ok: false, error: "This dossier no longer exists." };
-    revalidatePath("/");
+    revalidatePath(DASHBOARD_PATH);
     return { ok: true };
   } catch (error) {
     return failure(error, "The dossier couldn’t be moved to the Trash.");
@@ -67,7 +68,7 @@ export async function restoreDossier(dossierId: string): Promise<Result> {
   try {
     await requireActor();
     if (!(await container().dossierAdmin.restore(DEMO_ORGANISATION.id, String(dossierId)))) return { ok: false, error: "This dossier isn’t in the Trash." };
-    revalidatePath("/");
+    revalidatePath(DASHBOARD_PATH);
     revalidatePath("/trash");
     return { ok: true };
   } catch (error) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { restoreDossier } from "../dossiers/actions";
@@ -14,7 +15,7 @@ export function TrashedNotice({ dossierId, productName }: { dossierId: string; p
     startTransition(async () => {
       const result = await restoreDossier(dossierId);
       if (!result.ok) return setError(result.error);
-      router.replace("/");
+      router.replace(DASHBOARD_PATH);
       router.refresh();
     });
 
@@ -27,7 +28,7 @@ export function TrashedNotice({ dossierId, productName }: { dossierId: string; p
         {pending ? "Restoring…" : "Undo"}
       </button>
       {error && <span className="text-red-700">{error}</span>}
-      <button type="button" onClick={() => router.replace("/")} aria-label="Dismiss" className="ml-auto rounded px-1.5 text-muted hover:text-ink">
+      <button type="button" onClick={() => router.replace(DASHBOARD_PATH)} aria-label="Dismiss" className="ml-auto rounded px-1.5 text-muted hover:text-ink">
         ×
       </button>
     </div>

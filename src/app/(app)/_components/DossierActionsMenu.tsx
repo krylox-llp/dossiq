@@ -1,5 +1,6 @@
 "use client";
 
+import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
@@ -52,7 +53,7 @@ export function DossierActionsMenu({
       const result = await trashDossier(dossierId);
       if (!result.ok) return setError(result.error);
       setOpen(false);
-      router.push(`/?trashed=${dossierId}&name=${encodeURIComponent(productName)}`);
+      router.push(`${DASHBOARD_PATH}?trashed=${dossierId}&name=${encodeURIComponent(productName)}`);
       router.refresh();
     });
 

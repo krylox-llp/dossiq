@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { container, DEMO_ORGANISATION } from "@/infrastructure/container";
-import { ActivityFeed } from "./_components/ActivityFeed";
-import { AttentionList } from "./_components/AttentionList";
-import { DossierTable } from "./_components/DossierTable";
-import { StatTiles } from "./_components/StatTiles";
-import { TrashedNotice } from "./_components/TrashedNotice";
+import { ActivityFeed } from "../_components/ActivityFeed";
+import { AttentionList } from "../_components/AttentionList";
+import { DossierTable } from "../_components/DossierTable";
+import { StatTiles } from "../_components/StatTiles";
+import { TrashedNotice } from "../_components/TrashedNotice";
 
 export const metadata = { title: "Dashboard" };
 
