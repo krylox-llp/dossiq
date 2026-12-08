@@ -36,6 +36,18 @@ Checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
    For local Supabase instead, set `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` /
    `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` (read by `supabase/config.toml`) and restart it.
 
+## Invite-only access
+
+Only emails on the `members` list can sign in; anyone else is signed straight
+back out after Google sign-in. People ask for access with the landing page's
+“Request access” form: the request is stored, the team is emailed
+(`ACCESS_REQUESTS_TO`, or the sender address) and the requester gets a
+confirmation, all via Resend. Admins review requests at `/admin/access`;
+approving adds the member and emails them an invitation to sign in.
+
+The first admin must be added directly in the database
+(`insert into members (email, organisation_id, role) values ('you@company.com', 'demo-org', 'admin')`).
+
 ## Deploying (Vercel)
 
 Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` before

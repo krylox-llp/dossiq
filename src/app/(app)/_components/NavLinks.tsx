@@ -17,12 +17,19 @@ const LINKS = [
   },
 ] as const;
 
+const ADMIN_LINK = {
+  href: "/admin/access",
+  label: "Access requests",
+  icon: <path d="M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0M19 8v6M22 11h-6" />,
+} as const;
+
 /** Sidebar navigation, highlighting the current section of the app. */
-export function NavLinks({ orientation = "vertical" }: { orientation?: "vertical" | "horizontal" }) {
+export function NavLinks({ orientation = "vertical", isAdmin = false }: { orientation?: "vertical" | "horizontal"; isAdmin?: boolean }) {
   const pathname = usePathname();
+  const links = isAdmin ? [...LINKS, ADMIN_LINK] : LINKS;
   return (
     <ul className={orientation === "vertical" ? "space-y-0.5 text-sm" : "flex gap-1 text-sm"}>
-      {LINKS.map((link) => {
+      {links.map((link) => {
         const current = link.href === DASHBOARD_PATH ? pathname.startsWith(DASHBOARD_PATH) || pathname.startsWith("/dossiers") : pathname.startsWith(link.href);
         return (
           <li key={link.href}>

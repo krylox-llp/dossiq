@@ -3,14 +3,16 @@ import Link from "next/link";
 import { BrandMark } from "@/app/BrandMark";
 import { DASHBOARD_PATH, LOGIN_PATH } from "@/app/routes";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
+import { AssistantPreview } from "./AssistantPreview";
 import { HeroPreview } from "./HeroPreview";
+import { RequestAccessForm } from "./RequestAccessForm";
 import { Screenshot } from "./Screenshot";
 import { SCREENSHOTS } from "./screenshots";
 
 export const metadata: Metadata = {
-  title: { absolute: "Dossiq · CTD dossiers, structured from day one" },
+  title: { absolute: "Dossiq · The AI-native platform for CTD dossiers" },
   description:
-    "Dossiq lays out your CTD dossier for your target regulatory authority, helps your team draft each section, and keeps every certificate and report in one place.",
+    "Dossiq is an AI-native workspace for CTD dossiers: it lays out every section for your target authority, drafts with an AI Assistant, and keeps every certificate and report in one place. Invite-only.",
 };
 
 export const dynamic = "force-dynamic";
@@ -20,6 +22,7 @@ const SECTION = "mx-auto max-w-6xl px-6";
 const EYEBROW = "text-sm font-semibold uppercase tracking-[0.12em] text-brand-text";
 
 const NAV = [
+  { href: "#assistant", label: "AI Assistant" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#authorities", label: "Authorities" },
   { href: "#security", label: "Security" },
@@ -39,6 +42,13 @@ const PAINS = [
     quote: "“The GMP certificate is in someone’s inbox.”",
     body: "Certificates, reports and batch records are scattered across email and shared drives, with no single place that holds the dossier.",
   },
+] as const;
+
+const ASSISTANT_POINTS = [
+  { title: "Knows the section and the product", body: "Writes for the section you are in, using your dossier’s product, strengths, substances and companies." },
+  { title: "Never invents your facts", body: "Batch numbers, conditions, limits and anything else only your team knows come back as highlighted placeholders." },
+  { title: "Nothing goes in without you", body: "Review the draft, then insert it at the cursor or replace the document. Every word stays editable." },
+  { title: "Right beside the editor", body: "Ask in plain language to draft, rewrite or expand, without leaving the document you are working on." },
 ] as const;
 
 const STEPS = [
@@ -73,14 +83,14 @@ const STEPS = [
 ] as const;
 
 const AUTHORITIES = [
-  { name: "India · CDSCO", detail: "Central Drugs Standard Control Organisation", status: "Available" },
+  { name: "India · CDSCO", detail: "Central Drugs Standard Control Organisation", status: "In progress" },
   { name: "United States · FDA", detail: "Food and Drug Administration", status: "Coming next" },
   { name: "European Union · EMA", detail: "European Medicines Agency", status: "Coming next" },
   { name: "WHO Prequalification", detail: "WHO PQ medicines", status: "Coming next" },
 ] as const;
 
 const SECURITY = [
-  { icon: "key", title: "Google sign-in", body: "Your team signs in with its Google Workspace account. Dossiq never sees or stores passwords." },
+  { icon: "key", title: "Invite-only, Google sign-in", body: "Only people we invite can sign in, with their Google account. Dossiq never sees or stores passwords." },
   { icon: "db", title: "Database locked down", body: "Row-level security blocks direct database access; only Dossiq’s server reads it, scoped to your organisation." },
   { icon: "lock", title: "Private storage, short-lived links", body: "PDFs sit in private storage and are served through links that expire after an hour." },
   { icon: "shield", title: "Safe link imports", body: "Importing a PDF from a link refuses internal network addresses, caps size and checks the file really is a PDF." },
@@ -102,33 +112,37 @@ const FAQ = [
   },
   {
     q: "Which regulatory authorities does Dossiq support?",
-    a: "Dossiq is built around authority-specific CTD templates: each authority brings its own Module 1 and section boilerplate on the shared Modules 2–5 structure. CDSCO is available today; US FDA, EU EMA and WHO Prequalification are coming next.",
+    a: "Dossiq is built around authority-specific CTD templates: each authority brings its own Module 1 and section boilerplate on the shared Modules 2–5 structure. The CDSCO template is in progress; US FDA, EU EMA and WHO Prequalification follow.",
   },
   {
     q: "Can we use documents we have already written?",
     a: "Yes. Any section can hold a PDF instead of a written draft: upload it, or import it from a link. You can switch between the PDF and a written draft at any time.",
   },
   {
-    q: "What does the Assistant do today?",
-    a: "It suggests section text with placeholders for the details only you know, which you can insert at the cursor or use to replace the document. Today its suggestions come from Dossiq’s templates; model-based drafting is planned.",
+    q: "How does the AI Assistant work?",
+    a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. Today it drafts from Dossiq’s regulatory templates; drafting grounded in your own source documents is coming next.",
   },
   {
     q: "What happens if our product changes mid-dossier?",
     a: "Edit the dossier’s details, such as strengths, substances or application type, and Dossiq shows exactly which sections will be added or removed before you save. Sections holding work are only removed after you confirm.",
   },
   {
+    q: "How do we get access?",
+    a: "Dossiq is invite-only. Request access with the form below; we review requests within one working day and email an invitation to the address you give.",
+  },
+  {
     q: "Do I need a Google account?",
-    a: "Yes. Sign-in is with your company’s Google Workspace account (a Gmail address also works). Dossiq never handles passwords.",
+    a: "Yes. Sign-in is with your company’s Google Workspace account (a Gmail address also works), and only invited accounts can sign in. Dossiq never handles passwords.",
   },
   {
     q: "Who can see our dossiers?",
-    a: "Everyone signed in to your Dossiq workspace. Per-organisation access, invitations and reviewer roles are on our roadmap.",
+    a: "Only invited members of your Dossiq workspace. Per-organisation separation and reviewer roles are on our roadmap.",
   },
 ] as const;
 
 export default async function LandingPage() {
   const user = await currentUser();
-  const cta = user ? { href: DASHBOARD_PATH, label: "Open dashboard" } : { href: LOGIN_PATH, label: "Get started" };
+  const cta = user ? { href: DASHBOARD_PATH, label: "Open dashboard" } : { href: "#request-access", label: "Request access" };
 
   return (
     <div className="bg-white text-body">
@@ -158,9 +172,9 @@ export default async function LandingPage() {
                 Sign in
               </Link>
             )}
-            <Link href={cta.href} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-hover">
+            <a href={cta.href} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-hover">
               {cta.label}
-            </Link>
+            </a>
           </div>
         </div>
       </header>
@@ -170,24 +184,28 @@ export default async function LandingPage() {
         <section className="overflow-hidden bg-gradient-to-b from-canvas to-white">
           <div className={`${SECTION} grid grid-cols-1 items-center gap-16 pt-16 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-24`}>
             <div className="min-w-0">
-              <p className={EYEBROW}>CTD dossier preparation</p>
-              <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]">
-                Build regulatory dossiers in the structure the authority expects.
+              <p className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-text">
+                <SparkleIcon />
+                AI-native dossier platform
+              </p>
+              <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]">
+                The AI-native way to build regulatory dossiers.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                One place for your CTD Modules 1–5: lay out every section for your target authority, draft each document, attach the
-                certificates and reports you already have, and see exactly what is left.
+                Dossiq is built around AI from the first section: it lays out your CTD Modules 1–5 for the target authority, drafts each
+                document with you, and keeps every certificate and report in one place, so your experts review and approve instead of
+                starting from blank pages.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={cta.href} className="inline-flex h-12 items-center rounded-md bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-hover">
-                  {cta.label}
-                </Link>
-                <a href="#how-it-works" className="inline-flex h-12 items-center rounded-md bg-slate-100 px-6 font-semibold text-brand-text hover:bg-slate-200">
-                  See how it works
+                <a href={user ? DASHBOARD_PATH : "#request-access"} className="inline-flex h-12 items-center rounded-md bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-hover">
+                  {user ? "Open dashboard" : "Request access"}
+                </a>
+                <a href="#assistant" className="inline-flex h-12 items-center rounded-md bg-slate-100 px-6 font-semibold text-brand-text hover:bg-slate-200">
+                  See the AI Assistant
                 </a>
               </div>
               <ul className="mt-8 grid max-w-lg gap-x-6 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2">
-                {["Authority-specific CTD templates", "Written drafts and PDFs together", "Placeholders until every gap is filled", "Google sign-in, private storage"].map((item) => (
+                {["AI drafting in every section", "Authority-specific CTD templates", "Written drafts and PDFs together", "Invite-only, Google sign-in"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CheckIcon />
                     {item}
@@ -215,6 +233,38 @@ export default async function LandingPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* AI Assistant */}
+        <section id="assistant" aria-labelledby="assistant-title" className="scroll-mt-16 border-t border-hairline py-24">
+          <div className={`${SECTION} grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}>
+            <div className="min-w-0">
+              <p className={EYEBROW}>AI-native by design</p>
+              <h2 id="assistant-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                AI drafts in seconds. Your experts stay in control.
+              </h2>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
+                AI isn’t bolted on: the Assistant sits in every section of every dossier. Ask it to draft, rewrite or expand, and it writes in
+                the structure the authority expects and marks every fact it can’t know, so your team reviews and completes rather than
+                starting from a blank page.
+              </p>
+              <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+                {ASSISTANT_POINTS.map((point) => (
+                  <li key={point.title}>
+                    <p className="flex items-center gap-2 font-semibold text-ink">
+                      <CheckIcon />
+                      {point.title}
+                    </p>
+                    <p className="mt-1.5 pl-6 text-[0.9375rem] leading-relaxed text-muted">{point.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-sm text-muted">Drafting grounded in your own source documents is coming next.</p>
+            </div>
+            <div className="min-w-0 lg:pl-6">
+              <AssistantPreview />
+            </div>
           </div>
         </section>
 
@@ -283,7 +333,7 @@ export default async function LandingPage() {
                 <li key={authority.name} className="rounded-xl border border-hairline bg-white p-6">
                   <span
                     className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${
-                      authority.status === "Available" ? "bg-brand-soft text-brand-text" : "bg-slate-100 text-slate-700"
+                      authority.status === "In progress" ? "bg-brand-soft text-brand-text" : "bg-slate-100 text-slate-700"
                     }`}
                   >
                     {authority.status}
@@ -357,20 +407,20 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* Get started */}
-        <section aria-labelledby="start-title" className="py-24">
-          <div className={`${SECTION} grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center`}>
+        {/* Request access */}
+        <section id="request-access" aria-labelledby="request-title" className="scroll-mt-16 py-24">
+          <div className={`${SECTION} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
             <div>
               <p className={EYEBROW}>Get started</p>
-              <h2 id="start-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Start your next dossier in Dossiq
+              <h2 id="request-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Request access
               </h2>
-              <p className="mt-4 text-lg text-muted">Sign in with your company’s Google account and have your first dossier laid out in minutes.</p>
+              <p className="mt-4 text-lg text-muted">Dossiq is invite-only. Tell us about your company and we’ll set up your workspace.</p>
               <ol className="mt-8 space-y-5">
                 {[
-                  { title: "Sign in with Google", body: "Use your Google Workspace account; no passwords to manage." },
-                  { title: "Set up a dossier", body: "Answer the setup questions and get the full CTD structure." },
-                  { title: "Draft and attach", body: "Write sections and attach the PDFs you already have." },
+                  { title: "We review your request", body: "Usually within one working day." },
+                  { title: "You get an invitation", body: "An email to your Google account, with a link to sign in." },
+                  { title: "Set up your first dossier", body: "Lay out the CTD structure and start drafting with the AI Assistant the same day." },
                 ].map((step, index) => (
                   <li key={step.title} className="flex gap-4">
                     <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand-text">
@@ -383,23 +433,29 @@ export default async function LandingPage() {
                   </li>
                 ))}
               </ol>
-            </div>
-            <div className="rounded-xl border border-hairline bg-white p-8 shadow-[0_0_0_1px_var(--color-hairline),0_24px_60px_-20px_hsla(214,60%,25%,0.25)]">
-              <h3 className="text-xl font-semibold text-ink">Ready when you are</h3>
-              <p className="mt-2 text-[0.9375rem] text-muted">Open Dossiq with your Google account, or talk to us first about your submissions.</p>
-              <Link href={cta.href} className="mt-6 flex h-12 items-center justify-center rounded-md bg-brand font-semibold text-white transition-colors hover:bg-brand-hover">
-                {user ? "Open dashboard" : "Sign in with Google"}
-              </Link>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=Dossiq`} className="mt-3 flex h-12 items-center justify-center rounded-md bg-slate-100 font-semibold text-brand-text hover:bg-slate-200">
-                Talk to us
-              </a>
-              <p className="mt-4 text-center text-sm text-muted">
-                Or write to{" "}
+              <p className="mt-8 text-[0.9375rem] text-muted">
+                Already invited?{" "}
+                <Link href={LOGIN_PATH} className="font-medium text-brand-text hover:underline">
+                  Sign in
+                </Link>
+                . Questions? Write to{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-brand-text hover:underline">
                   {CONTACT_EMAIL}
                 </a>
                 .
               </p>
+            </div>
+            <div className="relative min-w-0">
+              {user ? (
+                <div className="rounded-xl border border-hairline bg-white p-8 text-center">
+                  <h3 className="text-lg font-semibold text-ink">You’re signed in</h3>
+                  <Link href={DASHBOARD_PATH} className="mt-4 inline-flex h-11 items-center rounded-md bg-brand px-5 font-semibold text-white hover:bg-brand-hover">
+                    Open dashboard
+                  </Link>
+                </div>
+              ) : (
+                <RequestAccessForm />
+              )}
             </div>
           </div>
         </section>
@@ -447,6 +503,11 @@ export default async function LandingPage() {
                 <Link href={LOGIN_PATH} className="hover:text-ink">
                   Sign in
                 </Link>
+              </li>
+              <li>
+                <a href="#request-access" className="hover:text-ink">
+                  Request access
+                </a>
               </li>
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}?subject=Dossiq`} className="hover:text-ink">
@@ -499,6 +560,14 @@ function SecurityIcon({ name }: { name: (typeof SECURITY)[number]["icon"] }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       {paths[name]}
+    </svg>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
     </svg>
   );
 }

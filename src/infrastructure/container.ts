@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { AccessControl } from "@/application/access";
 import { DossierAdmin } from "@/application/dossierAdmin";
 import { AskAssistant, CreateDossier, OpenWorkspace, SaveDraft } from "@/application/dossiers";
 import { GetDashboard } from "@/application/getDashboard";
@@ -10,7 +11,9 @@ import { StubAssistant } from "./assistant/stubAssistant";
 import { serverEnv } from "./config/serverEnv";
 import { createDatabase } from "./db/client";
 import { DrizzleDashboardSource } from "./db/drizzleDashboardSource";
+import { DrizzleAccessRepository } from "./db/drizzleAccessRepository";
 import { DrizzleDossierRepository } from "./db/drizzleDossierRepository";
+import { LoggingMailer, ResendMailer } from "./email/resendMailer";
 import { SafePdfFetcher } from "./net/safePdfFetcher";
 import { SupabasePdfStorage } from "./storage/supabasePdfStorage";
 
@@ -35,9 +38,19 @@ function buildContainer() {
     saveDraft: new SaveDraft(dossiers),
     askAssistant: new AskAssistant(new StubAssistant(), dossiers),
     dossierAdmin: new DossierAdmin(templateFor, dossiers, storage),
+    access: new AccessControl(
+      new DrizzleAccessRepository(db),
+      env.RESEND_API_KEY ? new ResendMailer(env.RESEND_API_KEY, env.RESEND_FROM_EMAIL) : new LoggingMailer(),
+      { organisationId: DEMO_ORGANISATION.id, notifyEmail: env.ACCESS_REQUESTS_TO ?? emailAddressOf(env.RESEND_FROM_EMAIL) },
+    ),
     /** Null until SUPABASE_SERVICE_ROLE_KEY (Storage) is set. */
     pdfDocuments: storage ? new PdfDocuments(dossiers, storage, new SafePdfFetcher()) : null,
   };
+}
+
+/** "Dossiq <hello@krylox.ai>" → "hello@krylox.ai". */
+function emailAddressOf(from: string): string {
+  return /<([^>]+)>/.exec(from)?.[1] ?? from;
 }
 
 export type Container = ReturnType<typeof buildContainer>;

@@ -153,3 +153,45 @@ export const activityEvents = pgTable(
     enumCheck("activity_events_action_valid", table.action, ACTIVITY_ACTIONS),
   ],
 ).enableRLS();
+
+export const ACCESS_REQUEST_STATUSES = ["pending", "approved", "rejected"] as const;
+export const COMPANY_TYPES = ["manufacturer", "consultant", "other"] as const;
+export const MEMBER_ROLES = ["admin", "member"] as const;
+
+/** Requests from the landing page's “Request access” form. */
+export const accessRequests = pgTable(
+  "access_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    company: text("company").notNull(),
+    phone: text("phone"),
+    companyType: text("company_type", { enum: COMPANY_TYPES }).notNull(),
+    message: text("message"),
+    status: text("status", { enum: ACCESS_REQUEST_STATUSES }).notNull().default("pending"),
+    createdAt: createdAt(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    decidedBy: text("decided_by"),
+  },
+  (table) => [
+    index("access_requests_status_idx").on(table.status, table.createdAt),
+    index("access_requests_email_idx").on(table.email),
+    enumCheck("access_requests_status_valid", table.status, ACCESS_REQUEST_STATUSES),
+    enumCheck("access_requests_company_type_valid", table.companyType, COMPANY_TYPES),
+  ],
+).enableRLS();
+
+/** Who may sign in (invite-only). Emails are stored lower-case. */
+export const members = pgTable(
+  "members",
+  {
+    email: text("email").primaryKey(),
+    name: text("name"),
+    organisationId: text("organisation_id").notNull(),
+    role: text("role", { enum: MEMBER_ROLES }).notNull().default("member"),
+    invitedAt: timestamp("invited_at", { withTimezone: true }).notNull().defaultNow(),
+    invitedBy: text("invited_by"),
+  },
+  (table) => [enumCheck("members_role_valid", table.role, MEMBER_ROLES)],
+).enableRLS();

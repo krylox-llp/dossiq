@@ -33,9 +33,11 @@ export class NotSignedInError extends Error {
   }
 }
 
-/** The signed-in user as the actor for a change. Throws if nobody is signed in. */
+/** The signed-in, invited user as the actor for a change. Throws if nobody (allowed) is signed in. */
 export async function requireActor(): Promise<{ id: string; name: string }> {
   const user = await currentUser();
   if (!user) throw new NotSignedInError();
+  const { isCurrentUserMember } = await import("./membership");
+  if (!(await isCurrentUserMember())) throw new NotSignedInError();
   return { id: user.id, name: user.name ?? user.email ?? "Signed-in user" };
 }

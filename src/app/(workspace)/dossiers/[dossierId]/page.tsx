@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { NotFoundError } from "@/application/dossiers";
 import { firstDraftSection } from "@/domain/workspace/workspace";
+import { requireMemberPage } from "@/infrastructure/auth/membership";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
 import { container, DEMO_ORGANISATION } from "@/infrastructure/container";
 import { EditorWorkspace, type OpenDocument } from "./_components/EditorWorkspace";
@@ -42,6 +43,7 @@ export async function generateMetadata({ params, searchParams }: { params: Param
 }
 
 export default async function DossierWorkspacePage({ params, searchParams }: { params: Params; searchParams: Search }) {
+  await requireMemberPage();
   const [{ dossierId }, { section: requestedSection, document: requestedDocument }, user] = await Promise.all([params, searchParams, currentUser()]);
   const workspace = await loadWorkspace(dossierId);
   if (!workspace) notFound();

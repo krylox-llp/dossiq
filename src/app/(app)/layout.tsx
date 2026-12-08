@@ -2,6 +2,7 @@ import { DASHBOARD_PATH } from "@/app/routes";
 import Link from "next/link";
 import { BrandMark } from "@/app/BrandMark";
 import { signOut } from "@/app/login/actions";
+import { isCurrentUserAdmin, requireMemberPage } from "@/infrastructure/auth/membership";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
 import { DEMO_ORGANISATION } from "@/infrastructure/container";
 import { initials } from "./_components/format";
@@ -9,7 +10,8 @@ import { NavLinks } from "./_components/NavLinks";
 
 /** Signed-in app shell: left sidebar (navigation, organisation, user) and the work area. */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const user = await currentUser();
+  await requireMemberPage();
+  const [user, isAdmin] = await Promise.all([currentUser(), isCurrentUserAdmin()]);
   const displayName = user?.name ?? user?.email ?? "Signed in";
 
   return (
@@ -29,7 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
 
         <nav aria-label="Main" className="mt-6 px-3">
-          <NavLinks />
+          <NavLinks isAdmin={isAdmin} />
         </nav>
 
         <div className="mt-auto border-t border-hairline p-3">
@@ -59,7 +61,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <BrandMark />
         </Link>
         <nav aria-label="Main" className="ml-auto">
-          <NavLinks orientation="horizontal" />
+          <NavLinks orientation="horizontal" isAdmin={isAdmin} />
         </nav>
         <form action={signOut}>
           <button type="submit" className="rounded-md px-2 py-1.5 text-sm text-muted hover:text-ink">
