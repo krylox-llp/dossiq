@@ -1,0 +1,78 @@
+src/infrastructure/auth/safeRedirectPath.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 19-20,24,28
+src/app/(app)/layout.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,20,58
+src/app/(workspace)/dossiers/[dossierId]/error.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,19
+src/app/(workspace)/dossiers/[dossierId]/not-found.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,10
+src/app/routes.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 1-3
+src/app/(workspace)/dossiers/[dossierId]/_components/TopBar.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,19,24
+src/app/auth/callback/route.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,9
+src/app/error.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,19
+src/app/login/actions.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,14
+src/app/(app)/dashboard/error.tsx
+  s_58311f91ad568e::t_6ceabf60e8ccac 1-20
+src/app/(workspace)/dossiers/[dossierId]/_components/DocumentPane.tsx
+  s_58311f91ad568e::t_1e2afbfbc064f4 3,120,198-211
+  s_58311f91ad568e::t_c10746a19b68bf 212
+src/app/(app)/_components/TrashedNotice.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,18,31
+src/app/(marketing)/Screenshot.tsx
+  s_58311f91ad568e::t_420b560703b927 1-2,17-23,25-27
+  s_58311f91ad568e::t_14a1660ff0db1e 3-16,24
+src/app/login/page.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,16,25
+src/app/(app)/dossiers/[dossierId]/edit/page.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,27
+src/app/(workspace)/dossiers/[dossierId]/_components/EditorWorkspace.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,95
+src/app/(app)/dossiers/new/page.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,11
+src/app/(app)/dossiers/new/NewDossierWizard.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,380
+src/middleware.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 5-6
+  s_58311f91ad568e::t_b6e0b06f4489a0 38-39
+src/app/(app)/_components/NavLinks.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,9,26
+src/app/(marketing)/screenshots.ts
+  s_58311f91ad568e::t_a478ba9c1e533c 1,5-6
+  s_58311f91ad568e::t_14a1660ff0db1e 2,7
+  s_58311f91ad568e::t_0821b50983776a 3-4
+src/app/(app)/dossiers/actions.ts
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,48,60,71
+src/app/(app)/dashboard/page.tsx
+  s_58311f91ad568e::t_6ceabf60e8ccac 1-73
+src/app/(app)/dashboard/loading.tsx
+  s_58311f91ad568e::t_6ceabf60e8ccac 1-15
+src/app/(marketing)/page.tsx
+  s_58311f91ad568e::t_da5db32547e396 1-6,8-11,13-30,32-36,40-46,48-54,56-75,78-146,148-158,160-167,169-201,203-336
+  s_58311f91ad568e::t_14a1660ff0db1e 7,31,39,47,55,168,202
+  s_58311f91ad568e::t_4a4ccd9f92f545 12,37-38,76-77,147,159
+src/app/(app)/_components/DossierActionsMenu.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 3,56
+src/app/not-found.tsx
+  s_58311f91ad568e::t_2ce8eb444d99b9 1,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "31fe71d649d062e1fab32183080503746655818a",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
