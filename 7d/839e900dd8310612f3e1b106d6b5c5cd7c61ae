@@ -1,0 +1,59 @@
+src/app/login/GoogleSignInButton.tsx
+  s_58311f91ad568e::t_115f7c6cc4715f 1-38
+src/infrastructure/auth/supabaseAuthClient.ts
+  s_58311f91ad568e::t_c6387a5b2995ca 11-12,15-21,23-24
+  s_58311f91ad568e::t_80510217c0059e 1-10,13-14,22,25
+src/app/login/actions.ts
+  s_58311f91ad568e::t_472981138ac560 1-28
+src/infrastructure/auth/serverAuth.ts
+  s_58311f91ad568e::t_c6387a5b2995ca 5,26-27
+  s_58311f91ad568e::t_c17397f9528103 2-4,8-10,12-23,25
+  s_58311f91ad568e::t_7efae754a936f2 7,11
+.env.example
+  s_58311f91ad568e::t_00444a170b97fe 5-6
+  s_58311f91ad568e::t_99d6f76ab8688f 3
+  s_58311f91ad568e::t_c6387a5b2995ca 1-2,4
+src/app/page.tsx
+  s_58311f91ad568e::t_c6387a5b2995ca 2,8,14-15,21
+  s_58311f91ad568e::t_00444a170b97fe 3,12,16-19
+src/infrastructure/config/authEnv.ts
+  s_58311f91ad568e::t_1d60c2c91b348c 1-4,7-8,11-12,17-20,29-30
+  s_58311f91ad568e::t_c931e5c5dd8ab5 5-6,9,13-16,21-28
+  s_58311f91ad568e::t_99d6f76ab8688f 10
+README.md
+  s_58311f91ad568e::t_c6387a5b2995ca 3,7-9,14,18-19,24-27,29-37,39,41-42
+src/middleware.ts
+  s_58311f91ad568e::t_c6387a5b2995ca 2,24,26
+  s_58311f91ad568e::t_ce518dcb0b1d7b 4-5,8-11,14-22,25,28-33
+package.json
+  s_58311f91ad568e::t_841f5a3880584d 15
+  s_58311f91ad568e::t_f25e75040e562a 14
+  s_58311f91ad568e::t_c6387a5b2995ca 11
+src/app/auth/callback/route.ts
+  s_58311f91ad568e::t_dd533e7ccbaad8 1-20
+src/app/login/page.tsx
+  s_58311f91ad568e::t_e18f8b2e3af7a6 1-3,5-15,17-22,24-33
+  s_58311f91ad568e::t_c6387a5b2995ca 4,16,23
+pnpm-lock.yaml
+  s_58311f91ad568e::t_c9fb2e1606f8d0 11-13,15-16,805-811,813-814,816-818,820-822,824-827,829-831,833-840,1303-1306,1693-1696,2367-2368,2997,2999,3001,3003,3005-3007,3009,3011,3013-3014,3016,3018-3019,3021,3023-3024,3026,3028-3032,3503-3504,3717,4091-4092,4834,4844
+src/app/layout.tsx
+  s_58311f91ad568e::t_469c4f833396d2 17
+supabase/config.toml
+  s_58311f91ad568e::t_3e23f918a346d5 168,348-357
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d839e900dd8310612f3e1b106d6b5c5cd7c61ae",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
