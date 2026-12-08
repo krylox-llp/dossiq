@@ -1,0 +1,78 @@
+src/app/(app)/admin/access/page.tsx
+  s_58311f91ad568e::t_ab65794b5edb64 1-72
+src/app/(marketing)/RequestAccessForm.tsx
+  s_58311f91ad568e::t_6fc2d8afa05af0 1-139
+src/infrastructure/email/resendMailer.ts
+  s_58311f91ad568e::t_8a4e41af12f987 1-33
+src/domain/access/access.ts
+  s_58311f91ad568e::t_199136a76a2733 1-45
+src/infrastructure/container.ts
+  s_58311f91ad568e::t_8a4e41af12f987 3,14,16,41-45,51-53
+  s_58311f91ad568e::t_f7f12f946ab2e5 54-55
+src/app/auth/callback/route.ts
+  s_58311f91ad568e::t_512e9be357bd9a 5,14-23
+src/infrastructure/db/schema.ts
+  s_58311f91ad568e::t_4e7182093a9b8d 193
+  s_58311f91ad568e::t_a867a6c7738d52 156-192,194-197
+src/infrastructure/auth/membership.ts
+  s_58311f91ad568e::t_512e9be357bd9a 1-25
+src/app/(app)/admin/access/RequestActions.tsx
+  s_58311f91ad568e::t_ab65794b5edb64 1-40
+src/app/(marketing)/AssistantPreview.tsx
+  s_58311f91ad568e::t_51cabcd3ed34ec 1-79
+src/app/(marketing)/page.tsx
+  s_58311f91ad568e::t_de38cc599a6fb9 8,13,15,86,93,115,130-132,135,139,145,175,177,187-192,195-197,200-204,208,243,245,248-250,336,410-412,415-416,418,421-423,436-441,448-459,507-511,566-570
+  s_58311f91ad568e::t_85ac13d2222e80 6,25,47-53,122-123,239-242,244,246-247,251-267
+  s_58311f91ad568e::t_f1d1ff8b436386 129,268-270,571-573
+drizzle/0005_faithful_roughhouse.sql
+  s_58311f91ad568e::t_4e7182093a9b8d 1-30
+src/app/(app)/admin/access/actions.ts
+  s_58311f91ad568e::t_ab65794b5edb64 1-46
+src/infrastructure/db/drizzleAccessRepository.ts
+  s_58311f91ad568e::t_8a4e41af12f987 1-47
+src/infrastructure/auth/serverAuth.ts
+  s_58311f91ad568e::t_512e9be357bd9a 36,40-41
+src/app/(marketing)/actions.ts
+  s_58311f91ad568e::t_de38cc599a6fb9 33,35
+  s_58311f91ad568e::t_6fc2d8afa05af0 1-32,34,36-41
+src/application/access.ts
+  s_58311f91ad568e::t_199136a76a2733 1-140
+src/application/access.test.ts
+  s_58311f91ad568e::t_645ddd29f48116 1-90
+src/app/(app)/_components/NavLinks.tsx
+  s_58311f91ad568e::t_512e9be357bd9a 20-25,27,29,32
+src/app/(app)/layout.tsx
+  s_58311f91ad568e::t_512e9be357bd9a 5,13-14,34,64
+src/infrastructure/config/serverEnv.ts
+  s_58311f91ad568e::t_8a4e41af12f987 10-14,27-29
+src/app/(workspace)/dossiers/[dossierId]/page.tsx
+  s_58311f91ad568e::t_512e9be357bd9a 6,46
+src/app/login/page.tsx
+  s_58311f91ad568e::t_e4f13cedb112ac 37-46,105,107,110-111
+  s_58311f91ad568e::t_af72cc3f3b746c 6-7,29-32,59-63,65-73,75-81,93,99
+  s_58311f91ad568e::t_4f11721fd2d616 1,64,100
+.env.example
+  s_58311f91ad568e::t_a3212b25903349 6-13
+README.md
+  s_58311f91ad568e::t_b6361698886ddb 39-50
+drizzle/meta/0005_snapshot.json
+  s_58311f91ad568e::t_bbfd077e34e55d 1-753
+drizzle/meta/_journal.json
+  s_58311f91ad568e::t_6794c27c223ab5 39-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a5bf9f6d26edb9d6e1010221e5c33d03c8b978d",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
