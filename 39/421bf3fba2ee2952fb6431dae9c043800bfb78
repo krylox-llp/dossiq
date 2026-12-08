@@ -1,0 +1,29 @@
+src/app/(marketing)/page.tsx
+  s_58311f91ad568e::t_e5525779df18f4 8,193,563
+  s_58311f91ad568e::t_bf20d3fe89751a 475-480
+  s_58311f91ad568e::t_07d8200d869d13 72-82,154-165,258,320-361
+  s_58311f91ad568e::t_cce63a66610c69 362-364
+src/app/(marketing)/security/page.tsx
+  s_58311f91ad568e::t_bf20d3fe89751a 1-150,152-166
+  s_58311f91ad568e::t_9a94479a263ee8 151
+src/middleware.ts
+  s_58311f91ad568e::t_bf20d3fe89751a 6
+src/app/(marketing)/MarketingChrome.tsx
+  s_58311f91ad568e::t_e5525779df18f4 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "39421bf3fba2ee2952fb6431dae9c043800bfb78",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
