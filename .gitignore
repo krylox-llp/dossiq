@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-verify/
 /out/
 
 # production
@@ -43,3 +44,4 @@ next-env.d.ts
 
 # reviewer agent memory
 .claude/agent-memory-local/
+Model dossier/

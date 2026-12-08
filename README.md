@@ -1,6 +1,6 @@
-# Drafty
+# Dossiq
 
-Next.js app with Google sign-in via Supabase Auth.
+AI dossier drafter. Next.js app with Google sign-in via Supabase Auth.
 
 ```
 src/
@@ -39,4 +39,4 @@ Checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
 ## Deploying (Vercel)
 
 Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` before
-building — `NEXT_PUBLIC_*` values are inlined at build time.
+building (`NEXT_PUBLIC_*` values are inlined at build time), plus `DATABASE_URL`.

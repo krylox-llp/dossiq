@@ -5,7 +5,7 @@
  */
 
 const FALLBACK = "/";
-const PROBE_ORIGIN = "http://drafty.invalid";
+const PROBE_ORIGIN = "http://dossiq.invalid";
 const FORBIDDEN = /[\\\u0000-\u001f\u007f]/;
 
 function decodedOrNull(value: string): string | null {

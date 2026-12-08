@@ -25,3 +25,17 @@ export async function serverAuthClient(): Promise<SupabaseClient> {
 
 /** The verified signed-in user for this request, or null. Deduplicated per request. */
 export const currentUser = cache(async (): Promise<SignedInUser | null> => signedInUser(await serverAuthClient()));
+
+export class NotSignedInError extends Error {
+  constructor() {
+    super("No signed-in user on this request");
+    this.name = "NotSignedInError";
+  }
+}
+
+/** The signed-in user as the actor for a change. Throws if nobody is signed in. */
+export async function requireActor(): Promise<{ id: string; name: string }> {
+  const user = await currentUser();
+  if (!user) throw new NotSignedInError();
+  return { id: user.id, name: user.name ?? user.email ?? "Signed-in user" };
+}
