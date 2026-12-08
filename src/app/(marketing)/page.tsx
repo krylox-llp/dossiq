@@ -51,6 +51,34 @@ const ASSISTANT_POINTS = [
   { title: "Right beside the editor", body: "Ask in plain language to draft, rewrite or expand, without leaving the document you are working on." },
 ] as const;
 
+const AI_ROADMAP = [
+  {
+    icon: "book",
+    title: "Guideline-grounded drafting",
+    body: "Every CTD section links to its ICH and authority requirements, so drafts cite the exact guideline clause instead of generic boilerplate.",
+  },
+  {
+    icon: "check",
+    title: "Requirement check per section",
+    body: "Flags content that is incomplete, not just placeholders left unfilled. For example, 3.2.P.8.3 stability data that doesn’t cover the Zone IVb conditions CDSCO expects.",
+  },
+  {
+    icon: "extract",
+    title: "Extraction from attached PDFs",
+    body: "Reads the certificates and reports already in the dossier and pulls out batch numbers, specifications and site details to fill placeholders across modules.",
+  },
+  {
+    icon: "link",
+    title: "Cross-module consistency",
+    body: "Catches a strength, site or specification in Module 3 that doesn’t match Module 1 or Module 2, before the authority does.",
+  },
+  {
+    icon: "globe",
+    title: "Regional delta",
+    body: "Maps the differences between authorities, so an existing CDSCO dossier can be converted for US FDA, EU EMA or WHO Prequalification.",
+  },
+] as const;
+
 const STEPS = [
   {
     id: "setup",
@@ -120,7 +148,7 @@ const FAQ = [
   },
   {
     q: "How does the AI Assistant work?",
-    a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. Today it drafts from Dossiq’s regulatory templates; drafting grounded in your own source documents is coming next.",
+    a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. Today it drafts from Dossiq’s regulatory templates; guideline-grounded drafting, requirement checks, extraction from attached PDFs, cross-module consistency and regional conversion are coming soon.",
   },
   {
     q: "What happens if our product changes mid-dossier?",
@@ -260,11 +288,47 @@ export default async function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-sm text-muted">Drafting grounded in your own source documents is coming next.</p>
+              <p className="mt-8 text-sm text-muted">
+                Guideline-grounded drafting, requirement checks and extraction from your PDFs are{" "}
+                <a href="#ai-roadmap" className="font-medium text-brand-text hover:underline">
+                  coming soon
+                </a>
+                .
+              </p>
             </div>
             <div className="min-w-0 lg:pl-6">
               <AssistantPreview />
             </div>
+          </div>
+        </section>
+
+        {/* AI roadmap */}
+        <section id="ai-roadmap" aria-labelledby="roadmap-title" className="scroll-mt-16 border-t border-hairline bg-canvas py-24">
+          <div className={SECTION}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className={EYEBROW}>Coming soon</p>
+              <h2 id="roadmap-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Where Dossiq’s AI goes next
+              </h2>
+              <p className="mt-4 text-lg text-muted">
+                Because every dossier is structured section by section, the AI can reason across the whole submission, not just the
+                page you are on.
+              </p>
+            </div>
+            <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+              {AI_ROADMAP.map((item, index) => (
+                <li key={item.title} className={`rounded-xl border border-hairline bg-white p-6 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
+                  <div className="flex items-center justify-between">
+                    <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                      <RoadmapIcon name={item.icon} />
+                    </span>
+                    <span className="rounded-full border border-hairline px-2 py-0.5 text-xs font-semibold text-muted">Coming soon</span>
+                  </div>
+                  <h3 className="mt-5 font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -568,6 +632,41 @@ function SparkleIcon() {
   return (
     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25">
       <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+    </svg>
+  );
+}
+
+function RoadmapIcon({ name }: { name: (typeof AI_ROADMAP)[number]["icon"] }) {
+  const paths: Record<typeof name, React.ReactNode> = {
+    book: <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />,
+    check: (
+      <>
+        <path d="M9 11l3 3 8-8" />
+        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+      </>
+    ),
+    extract: (
+      <>
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 3v5h5M9 13h6M9 17h3" />
+      </>
+    ),
+    link: (
+      <>
+        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+        <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+      </>
+    ),
+    globe: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </>
+    ),
+  };
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {paths[name]}
     </svg>
   );
 }
