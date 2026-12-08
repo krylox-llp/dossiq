@@ -1,59 +1,42 @@
 # Drafty
 
-Draft, review and compile CTD dossiers for pharma manufacturers — demo (v1).
-
-- Vocabulary: [`GLOSSARY.md`](GLOSSARY.md)
-- Build plan: [`docs/build-plan.md`](docs/build-plan.md)
-- Decisions: [`docs/adr/`](docs/adr)
-
-## Architecture
+Next.js app with Google sign-in via Supabase Auth.
 
 ```
 src/
-  domain/          Pure model: Dossier inputs, Draft content + Placeholders,
-                   Document Status state machine, Template Structure generator,
-                   CDSCO templates (data). No framework imports.
-  application/     Use cases (CreateDossier, EnsureSandbox, SeedDemoSandbox,
-                   GetSandboxOverview) and the ports they need.
-  infrastructure/  Adapters: Drizzle/Postgres repositories, Supabase Storage,
-                   pdf-lib renderer, signed-cookie session, composition root.
-  app/, middleware.ts
-                   Next.js: passcode gate, sandbox cookie, pages.
+  app/             Pages: / (signed-in home), /login, /auth/callback (OAuth code exchange).
+  middleware.ts    Refreshes the Supabase session; redirects signed-out visitors to /login.
+  infrastructure/  Supabase Auth clients (middleware + server), env config, safe redirects.
 ```
-
-Dependencies point inward: `app → infrastructure → application → domain`.
-Every repository method takes the sandbox id and scopes its queries by it.
 
 ## Local development
 
-Requires Node 22, pnpm, Docker and the Supabase CLI.
+Requires Node 22 and pnpm.
 
 ```bash
 pnpm install
-supabase start                      # local Postgres + Storage
-cp .env.example .env.local          # then fill SUPABASE_SERVICE_ROLE_KEY from `supabase status`
-pnpm db:migrate                     # apply drizzle/ migrations
-pnpm dev                            # http://localhost:3000, passcode = DEMO_PASSCODE
+cp .env.example .env.local   # fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+pnpm dev                     # http://localhost:3000 → Continue with Google
 ```
-
-> Next.js never overrides variables already set in your shell. If your shell
-> profile exports `SUPABASE_URL` (or others) for another project, unset them
-> before `pnpm dev`, e.g. `env -u SUPABASE_URL pnpm dev`.
 
 Checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
 
-Each visitor gets a sandbox on first visit (cookie `drafty_sandbox`), seeded
-with the fictional Paracetamol 500 mg Dossier and Document Library.
+> Next.js never overrides variables already set in your shell, so don't export
+> `NEXT_PUBLIC_SUPABASE_*` in your shell profile.
 
-## Hosted (Supabase project + Vercel) — not done yet
+## Google sign-in setup
 
-1. Get the database password for the Supabase project `dossier`
-   (ref `hkflbzjmeonrqaqyposj`) from the dashboard.
-2. Apply migrations: `DATABASE_URL=<session pooler URL> pnpm db:migrate`.
-3. `npx vercel login && npx vercel link`, then set env vars in Vercel:
-   - `DATABASE_URL` — the **transaction pooler** URL (port 6543)
-   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
-   - `DEMO_PASSCODE`, `SESSION_SECRET` (32+ random characters)
-4. `npx vercel deploy --prod`.
+1. Google Cloud Console → OAuth client (type *Web application*), authorised
+   redirect URI `<NEXT_PUBLIC_SUPABASE_URL>/auth/v1/callback`
+   (local Supabase: `http://127.0.0.1:54321/auth/v1/callback`).
+2. Supabase dashboard → Authentication → Sign In / Providers → Google: paste the
+   client id and secret. Under URL Configuration set the Site URL and add
+   `http://localhost:3000/auth/callback**` and `https://<your-domain>/auth/callback**`
+   to the redirect allow-list.
+   For local Supabase instead, set `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` /
+   `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` (read by `supabase/config.toml`) and restart it.
 
-The storage bucket (`drafty`, private) is created on first use.
+## Deploying (Vercel)
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` before
+building — `NEXT_PUBLIC_*` values are inlined at build time.

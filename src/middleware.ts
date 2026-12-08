@@ -1,39 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
-import {
-  ACCESS_COOKIE,
-  SANDBOX_COOKIE,
-  SESSION_COOKIE_OPTIONS,
-  hasAccess,
-  issueSandboxToken,
-  newSandboxId,
-  readSandboxId,
-} from "@/infrastructure/session/demoSession";
+import { createSupabaseAuthClient, signedInUser } from "@/infrastructure/auth/supabaseAuthClient";
 
-const PASSCODE_PATH = "/passcode";
+const LOGIN_PATH = "/login";
+const PUBLIC_PATHS = new Set([LOGIN_PATH, "/auth/callback"]);
 
 /**
- * 1. Everything except the passcode page requires the shared passcode.
- * 2. A visitor without a sandbox gets a new sandbox id; the cookie is set on
- *    both the response and the forwarded request so this render already sees it.
+ * 1. Refreshes the Supabase Auth session on every request, writing renewed
+ *    cookies to both the forwarded request (so this render sees them) and the
+ *    response (so the browser keeps them).
+ * 2. Everything except the login flow requires a signed-in user.
  */
 export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const supabase = createSupabaseAuthClient({
+    getAll: () => request.cookies.getAll(),
+    setAll: (cookiesToSet) => {
+      for (const { name, value } of cookiesToSet) request.cookies.set(name, value);
+      response = NextResponse.next({ request });
+      for (const { name, value, options } of cookiesToSet) response.cookies.set(name, value, options);
+    },
+  });
+
+  const user = await signedInUser(supabase);
   const { pathname, search } = request.nextUrl;
-  if (pathname === PASSCODE_PATH) return NextResponse.next();
+  if (user || PUBLIC_PATHS.has(pathname)) return response;
 
-  if (!(await hasAccess(request.cookies.get(ACCESS_COOKIE)?.value))) {
-    const url = request.nextUrl.clone();
-    url.pathname = PASSCODE_PATH;
-    url.search = `?next=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(url);
-  }
-
-  if (await readSandboxId(request.cookies.get(SANDBOX_COOKIE)?.value)) return NextResponse.next();
-
-  const token = await issueSandboxToken(newSandboxId());
-  request.cookies.set(SANDBOX_COOKIE, token);
-  const response = NextResponse.next({ request });
-  response.cookies.set(SANDBOX_COOKIE, token, SESSION_COOKIE_OPTIONS);
-  return response;
+  const url = request.nextUrl.clone();
+  url.pathname = LOGIN_PATH;
+  url.search = `?next=${encodeURIComponent(pathname + search)}`;
+  const redirect = NextResponse.redirect(url);
+  for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+  return redirect;
 }
 
 export const config = {

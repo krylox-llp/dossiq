@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Drafty",
-  description: "Draft, review and compile CTD dossiers",
+  description: "Sign in with Google",
 };
 
 export default function RootLayout({
