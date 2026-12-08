@@ -1,0 +1,24 @@
+src/app/(marketing)/HeroPreview.tsx
+  s_58311f91ad568e::t_3f2f6eaa54c776 1-63
+src/app/(marketing)/Screenshot.tsx
+  s_58311f91ad568e::t_af00b2573033b4 3,9,16,20-22,24
+src/app/(marketing)/page.tsx
+  s_58311f91ad568e::t_37637cd9c4bc66 171-172,198
+  s_58311f91ad568e::t_5bbae33cf5c807 6,13,18-21,24,29,31-40,42-44,46-50,53-57,61-71,75-79,83-95,99-102,105,108,113,116-121,125,140,145,173-197,199,201-214,221-222,225-227,230-232,234-239,241,243,252,254,256,260-266,268-279,281-289,291-292,295,300,302-326,331-334,339,342,344,346-347,360-403,408-431,439-445,451-455,458-460,475-498,501
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d468554edf3beea437298f742f6584ee0b3af913",
+  "prompts": {},
+  "sessions": {
+    "s_58311f91ad568e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfe03970-14cf-4910-9d0d-92a8407db1fe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
