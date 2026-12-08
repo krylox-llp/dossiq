@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrandMark } from "@/app/BrandMark";
 import { DASHBOARD_PATH, LOGIN_PATH } from "@/app/routes";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
 import { AssistantPreview } from "./AssistantPreview";
 import { HeroPreview } from "./HeroPreview";
 import { RequestAccessForm } from "./RequestAccessForm";
+import { CONTACT_EMAIL, EYEBROW, MarketingFooter, MarketingHeader, SECTION } from "./MarketingChrome";
 import { Screenshot } from "./Screenshot";
 import { SCREENSHOTS } from "./screenshots";
 
@@ -17,17 +17,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const CONTACT_EMAIL = "hello@krylox.ai";
-const SECTION = "mx-auto max-w-6xl px-6";
-const EYEBROW = "text-sm font-semibold uppercase tracking-[0.12em] text-brand-text";
 
-const NAV = [
-  { href: "#assistant", label: "AI Assistant" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#authorities", label: "Authorities" },
-  { href: "#security", label: "Security" },
-  { href: "#faq", label: "FAQ" },
-] as const;
 
 const PAINS = [
   {
@@ -77,6 +67,17 @@ const AI_ROADMAP = [
     title: "Regional delta",
     body: "Maps the differences between authorities, so an existing CDSCO dossier can be converted for US FDA, EU EMA or WHO Prequalification.",
   },
+] as const;
+
+/** How preparing a dossier compares: honest, about what each approach does today. */
+const COMPARISON = [
+  { label: "CTD structure for the authority", word: "Copied from the last dossier", chat: "None; you prompt section by section", dossiq: "Laid out for you, per substance and strength" },
+  { label: "First drafts", word: "Written from scratch", chat: "Fast, but generic and unstructured", dossiq: "In the section, using the dossier’s details" },
+  { label: "Facts it can’t know", word: "Gaps easy to miss", chat: "Often made up", dossiq: "Highlighted placeholders until your team fills them" },
+  { label: "Certificates and reports", word: "Scattered across email and drives", chat: "Pasted into a chat", dossiq: "Attached to their sections and viewed inline" },
+  { label: "What’s left to do", word: "A spreadsheet, out of date", chat: "Not tracked", dossiq: "Progress and needs-attention, per dossier" },
+  { label: "Product changes mid-dossier", word: "Find and fix by hand", chat: "Start the conversation again", dossiq: "See exactly which sections change before saving" },
+  { label: "Who can see it", word: "Whoever has the attachment", chat: "A consumer chat account", dossiq: "Invite-only workspace, private storage" },
 ] as const;
 
 const STEPS = [
@@ -151,6 +152,18 @@ const FAQ = [
     a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. Today it drafts from Dossiq’s regulatory templates; guideline-grounded drafting, requirement checks, extraction from attached PDFs, cross-module consistency and regional conversion are coming soon.",
   },
   {
+    q: "Will regulators accept AI-drafted content?",
+    a: "Regulators assess what a dossier says, and the applicant stays responsible for it, whoever typed the first draft. In Dossiq the AI only proposes text: facts it can’t know are left as placeholders, nothing enters a document until someone inserts it, and your experts review, complete and approve every section.",
+  },
+  {
+    q: "Is Dossiq built for small regulatory teams?",
+    a: "Yes. There is nothing to install or configure: sign in with Google, answer the setup questions and the CTD structure is ready in minutes. A team of two can run a dossier end to end.",
+  },
+  {
+    q: "Do we have to replace our document management or eCTD publishing tools?",
+    a: "No. Dossiq is where the dossier’s content is laid out, drafted and collected. Keep your DMS and eCTD publishing and validation tools; eCTD compilation and export from Dossiq are on our roadmap.",
+  },
+  {
     q: "What happens if our product changes mid-dossier?",
     a: "Edit the dossier’s details, such as strengths, substances or application type, and Dossiq shows exactly which sections will be added or removed before you save. Sections holding work are only removed after you confirm.",
   },
@@ -170,7 +183,6 @@ const FAQ = [
 
 export default async function LandingPage() {
   const user = await currentUser();
-  const cta = user ? { href: DASHBOARD_PATH, label: "Open dashboard" } : { href: "#request-access", label: "Request access" };
 
   return (
     <div className="bg-white text-body">
@@ -178,34 +190,7 @@ export default async function LandingPage() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
-        <div className={`${SECTION} flex h-16 items-center gap-10`}>
-          <Link href="/" aria-label="Dossiq home" className="rounded-sm">
-            <BrandMark />
-          </Link>
-          <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex gap-7 text-[0.9375rem] text-muted">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="rounded-sm hover:text-ink">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="ml-auto flex items-center gap-2 sm:gap-4">
-            {!user && (
-              <Link href={LOGIN_PATH} className="rounded-md px-2 py-2 text-[0.9375rem] font-medium text-brand-text hover:underline">
-                Sign in
-              </Link>
-            )}
-            <a href={cta.href} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-hover">
-              {cta.label}
-            </a>
-          </div>
-        </div>
-      </header>
+      <MarketingHeader signedIn={user !== null} />
 
       <main id="main">
         {/* Hero */}
@@ -270,7 +255,7 @@ export default async function LandingPage() {
             <div className="min-w-0">
               <p className={EYEBROW}>AI-native by design</p>
               <h2 id="assistant-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                AI drafts in seconds. Your experts stay in control.
+                AI drafts. Your experts decide.
               </h2>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
                 AI isn’t bolted on: the Assistant sits in every section of every dossier. Ask it to draft, rewrite or expand, and it writes in
@@ -329,6 +314,51 @@ export default async function LandingPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Comparison */}
+        <section aria-labelledby="compare-title" className="border-t border-hairline py-24">
+          <div className={SECTION}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className={EYEBROW}>Why Dossiq</p>
+              <h2 id="compare-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Structure and AI, together
+              </h2>
+              <p className="mt-4 text-lg text-muted">Word files have structure but no help. Generic AI chat helps but has no structure. Dossiq has both.</p>
+            </div>
+            <div className="mt-12 overflow-x-auto rounded-xl border border-hairline bg-white">
+              <table className="w-full min-w-[46rem] text-left text-[0.9375rem]">
+                <caption className="sr-only">Dossiq compared with Word and email, and with generic AI chat</caption>
+                <thead>
+                  <tr className="border-b border-hairline">
+                    <th scope="col" className="w-[22%] px-5 py-4 text-sm font-semibold text-muted">
+                      <span className="sr-only">Capability</span>
+                    </th>
+                    <th scope="col" className="px-5 py-4 text-sm font-semibold text-ink">Word and email</th>
+                    <th scope="col" className="px-5 py-4 text-sm font-semibold text-ink">Generic AI chat</th>
+                    <th scope="col" className="bg-brand-soft/60 px-5 py-4 text-sm font-semibold text-brand-text">Dossiq</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-hairline">
+                  {COMPARISON.map((row) => (
+                    <tr key={row.label}>
+                      <th scope="row" className="px-5 py-4 font-semibold text-ink">
+                        {row.label}
+                      </th>
+                      <td className="px-5 py-4 text-muted">{row.word}</td>
+                      <td className="px-5 py-4 text-muted">{row.chat}</td>
+                      <td className="bg-brand-soft/40 px-5 py-4 font-medium text-ink">
+                        <span className="flex items-start gap-2">
+                          <CheckIcon className="mt-1" />
+                          {row.dossiq}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -442,7 +472,12 @@ export default async function LandingPage() {
                 ))}
               </ul>
             </div>
-            <p className="mt-10 text-center text-sm text-slate-400">
+            <p className="mt-10 text-center">
+              <Link href="/security" className="font-semibold text-sky-300 hover:underline">
+                Read the security overview →
+              </Link>
+            </p>
+            <p className="mt-4 text-center text-sm text-slate-400">
               Roles and review workflow, a tamper-evident audit trail and electronic signatures aligned with 21 CFR Part 11 and EU
               Annex 11 are on our roadmap.
             </p>
@@ -525,66 +560,7 @@ export default async function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-hairline bg-canvas">
-        <div className={`${SECTION} grid gap-10 py-14 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]`}>
-          <div>
-            <BrandMark />
-            <p className="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-muted">CTD dossier preparation for pharmaceutical manufacturers and regulatory teams.</p>
-            <address className="mt-6 text-sm not-italic leading-relaxed text-muted">
-              <span className="font-semibold text-ink">Krylox LLP</span>
-              <br />
-              No. 104, Developed Plots, Origin Building
-              <br />
-              2nd Floor, North Wing, Industrial Estate
-              <br />
-              Perungudi, Chennai, Tamil Nadu 600096, India
-              <br />
-              <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2 inline-block font-medium text-brand-text hover:underline">
-                {CONTACT_EMAIL}
-              </a>
-            </address>
-          </div>
-          <nav aria-labelledby="footer-product">
-            <h2 id="footer-product" className="text-sm font-semibold text-ink">
-              Product
-            </h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem] text-muted">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="hover:text-ink">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-labelledby="footer-start">
-            <h2 id="footer-start" className="text-sm font-semibold text-ink">
-              Get started
-            </h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem] text-muted">
-              <li>
-                <Link href={LOGIN_PATH} className="hover:text-ink">
-                  Sign in
-                </Link>
-              </li>
-              <li>
-                <a href="#request-access" className="hover:text-ink">
-                  Request access
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${CONTACT_EMAIL}?subject=Dossiq`} className="hover:text-ink">
-                  Talk to us
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <div className="border-t border-hairline">
-          <p className={`${SECTION} py-6 text-sm text-muted`}>© {new Date().getFullYear()} Krylox LLP. Dossiq is a product of Krylox LLP. All rights reserved.</p>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }

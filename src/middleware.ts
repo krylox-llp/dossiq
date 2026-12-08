@@ -3,7 +3,7 @@ import { createSupabaseAuthClient, signedInUser } from "@/infrastructure/auth/su
 
 const LOGIN_PATH = "/login";
 /** The landing page and the sign-in flow are open to everyone. */
-const PUBLIC_PATHS = new Set(["/", LOGIN_PATH, "/auth/callback"]);
+const PUBLIC_PATHS = new Set(["/", "/security", LOGIN_PATH, "/auth/callback"]);
 
 /**
  * 1. Refreshes the Supabase Auth session on every request, writing renewed
