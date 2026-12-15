@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/app/socialMetadata";
 import Link from "next/link";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
 import { CONTACT_EMAIL, EYEBROW, MarketingFooter, MarketingHeader, SECTION } from "../MarketingChrome";
 
+const DESCRIPTION =
+  "How Dossiq protects dossier content: invite-only access, encryption, private storage, database isolation and how AI handles your data.";
+
 export const metadata: Metadata = {
   title: "Security",
-  description: "How Dossiq protects dossier content: invite-only access, encryption, private storage, database isolation and how AI handles your data.",
+  description: DESCRIPTION,
+  ...socialMetadata({ title: "Security · Dossiq", description: DESCRIPTION, path: "/security" }),
 };
 
 export const dynamic = "force-dynamic";

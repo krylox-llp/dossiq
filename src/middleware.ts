@@ -2,8 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAuthClient, signedInUser } from "@/infrastructure/auth/supabaseAuthClient";
 
 const LOGIN_PATH = "/login";
-/** The landing page and the sign-in flow are open to everyone. */
-const PUBLIC_PATHS = new Set(["/", "/security", LOGIN_PATH, "/auth/callback"]);
+/** The marketing pages, their crawler and social-preview files, and the sign-in flow are open to everyone. */
+const PUBLIC_PATHS = new Set(["/", "/security", "/robots.txt", "/sitemap.xml", "/opengraph-image", LOGIN_PATH, "/auth/callback"]);
 
 /**
  * 1. Refreshes the Supabase Auth session on every request, writing renewed

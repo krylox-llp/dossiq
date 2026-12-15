@@ -62,7 +62,7 @@ export function AssistantPreview() {
         </div>
       </div>
 
-      <div className="absolute -right-4 -bottom-7 rounded-xl border border-hairline bg-white px-4 py-3 shadow-[0_18px_40px_-12px_hsla(214,60%,25%,0.35)] sm:-right-8">
+      <div className="mt-3 rounded-xl border border-hairline bg-white px-4 py-3 shadow-[0_18px_40px_-12px_hsla(214,60%,25%,0.35)] sm:absolute sm:-right-8 sm:-bottom-7 sm:mt-0">
         <p className="text-[0.8125rem] font-semibold text-ink">5 placeholders to confirm</p>
         <p className="text-[0.6875rem] text-muted">Facts only your team can supply stay highlighted</p>
       </div>

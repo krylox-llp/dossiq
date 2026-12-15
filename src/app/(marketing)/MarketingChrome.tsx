@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/BrandMark";
-import { DASHBOARD_PATH, LOGIN_PATH } from "@/app/routes";
+import { DASHBOARD_PATH } from "@/app/routes";
 
 /** Header, footer and shared styles for the public marketing pages. */
 
@@ -9,16 +9,16 @@ export const SECTION = "mx-auto max-w-6xl px-6";
 export const EYEBROW = "text-sm font-semibold uppercase tracking-[0.12em] text-brand-text";
 
 export const NAV = [
-  { href: "/#assistant", label: "AI Assistant" },
+  { href: "/#draft", label: "Draft" },
+  { href: "/#review", label: "Review" },
+  { href: "/#compile", label: "Compile" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#authorities", label: "Authorities" },
-  { href: "/security", label: "Security" },
   { href: "/#faq", label: "FAQ" },
 ] as const;
 
 export function MarketingHeader({ signedIn }: { signedIn: boolean }) {
   const cta = signedIn ? { href: DASHBOARD_PATH, label: "Open dashboard" } : { href: "/#request-access", label: "Request access" };
-  const user = signedIn;
   return (
         <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
           <div className={`${SECTION} flex h-16 items-center gap-10`}>
@@ -37,11 +37,6 @@ export function MarketingHeader({ signedIn }: { signedIn: boolean }) {
               </ul>
             </nav>
             <div className="ml-auto flex items-center gap-2 sm:gap-4">
-              {!user && (
-                <Link href={LOGIN_PATH} className="rounded-md px-2 py-2 text-[0.9375rem] font-medium text-brand-text hover:underline">
-                  Sign in
-                </Link>
-              )}
               <a href={cta.href} className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-hover">
                 {cta.label}
               </a>
@@ -91,11 +86,6 @@ export function MarketingFooter() {
                 Get started
               </h2>
               <ul className="mt-4 space-y-3 text-[0.9375rem] text-muted">
-                <li>
-                  <Link href={LOGIN_PATH} className="hover:text-ink">
-                    Sign in
-                  </Link>
-                </li>
                 <li>
                   <a href="#request-access" className="hover:text-ink">
                     Request access

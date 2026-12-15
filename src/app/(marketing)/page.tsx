@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DASHBOARD_PATH, LOGIN_PATH } from "@/app/routes";
+import { DASHBOARD_PATH } from "@/app/routes";
+import { socialMetadata } from "@/app/socialMetadata";
 import { currentUser } from "@/infrastructure/auth/serverAuth";
 import { AssistantPreview } from "./AssistantPreview";
+import { CompilePreview } from "./CompilePreview";
 import { HeroPreview } from "./HeroPreview";
 import { RequestAccessForm } from "./RequestAccessForm";
+import { ReviewPreview } from "./ReviewPreview";
 import { CONTACT_EMAIL, EYEBROW, MarketingFooter, MarketingHeader, SECTION } from "./MarketingChrome";
 import { Screenshot } from "./Screenshot";
 import { SCREENSHOTS } from "./screenshots";
 
+const TITLE = "Dossiq · Draft, review and compile CTD dossiers with AI";
+const DESCRIPTION =
+  "Dossiq is an AI-native platform for CTD dossiers: AI drafts sections of every CTD module, reviews the dossier for gaps against ICH and country guidelines, and compiles it for export in the format each region expects. Invite-only.";
+
 export const metadata: Metadata = {
-  title: { absolute: "Dossiq · The AI-native platform for CTD dossiers" },
-  description:
-    "Dossiq is an AI-native workspace for CTD dossiers: it lays out every section for your target authority, drafts with an AI Assistant, and keeps every certificate and report in one place. Invite-only.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, path: "/" }),
 };
 
 export const dynamic = "force-dynamic";
@@ -41,32 +48,46 @@ const ASSISTANT_POINTS = [
   { title: "Right beside the editor", body: "Ask in plain language to draft, rewrite or expand, without leaving the document you are working on." },
 ] as const;
 
-const AI_ROADMAP = [
+/** The three things Dossiq does, in the order a dossier goes through them. */
+const PILLARS = [
   {
-    icon: "book",
-    title: "Guideline-grounded drafting",
-    body: "Every CTD section links to its ICH and authority requirements, so drafts cite the exact guideline clause instead of generic boilerplate.",
+    id: "draft",
+    step: "Draft",
+    icon: "pen",
+    title: "AI drafts sections of every CTD module",
+    body: "From the Module 1 cover letter to 3.2.P stability summaries, the AI writes each section in the structure the authority expects, using your product’s details. Facts only your team knows stay highlighted.",
+    status: "Available now",
   },
   {
+    id: "review",
+    step: "Review",
     icon: "check",
-    title: "Requirement check per section",
-    body: "Flags content that is incomplete, not just placeholders left unfilled. For example, 3.2.P.8.3 stability data that doesn’t cover the Zone IVb conditions CDSCO expects.",
+    title: "Find gaps against ICH and country guidelines",
+    body: "Checks every section against ICH guidelines and the target authority’s own requirements, and lists each gap with the clause it comes from, before the regulator does.",
+    status: "Early access",
   },
   {
-    icon: "extract",
-    title: "Extraction from attached PDFs",
-    body: "Reads the certificates and reports already in the dossier and pulls out batch numbers, specifications and site details to fill placeholders across modules.",
+    id: "compile",
+    step: "Compile",
+    icon: "package",
+    title: "Compile and export for each region",
+    body: "Assemble the finished dossier in the format your target region expects: eCTD for FDA and EMA, the CTD PDF set for CDSCO, and Word or PDF for any section.",
+    status: "Early access",
   },
-  {
-    icon: "link",
-    title: "Cross-module consistency",
-    body: "Catches a strength, site or specification in Module 3 that doesn’t match Module 1 or Module 2, before the authority does.",
-  },
-  {
-    icon: "globe",
-    title: "Regional delta",
-    body: "Maps the differences between authorities, so an existing CDSCO dossier can be converted for US FDA, EU EMA or WHO Prequalification.",
-  },
+] as const;
+
+const REVIEW_POINTS = [
+  { title: "ICH guidelines", body: "M4 structure, Q1A(R2) stability, Q3 impurities, Q6A specifications and more, checked section by section." },
+  { title: "Country guidelines", body: "What the target authority adds on top: CDSCO’s Zone IVb stability conditions, regional Module 1 forms and local requirements." },
+  { title: "Gaps, not just blanks", body: "Flags content that is present but insufficient, such as stability data at the wrong conditions, not only empty sections." },
+  { title: "Consistent across modules", body: "Catches a strength, site or specification in Module 3 that doesn’t match Module 1 or the Module 2 summaries." },
+] as const;
+
+const COMPILE_POINTS = [
+  { title: "Region-specific packages", body: "Folder structure, file naming and Module 1 laid out for the authority you are filing with." },
+  { title: "One dossier, many regions", body: "Compile the same Modules 2–5 for another authority, with that region’s Module 1, instead of rebuilding it." },
+  { title: "Ready to read", body: "Bookmarked, hyperlinked and paginated PDFs, with a table of contents for every module." },
+  { title: "Fits your publishing tools", body: "Export to Word or PDF any time, or hand the compiled package to your eCTD validation tool." },
 ] as const;
 
 /** How preparing a dossier compares: honest, about what each approach does today. */
@@ -74,6 +95,8 @@ const COMPARISON = [
   { label: "CTD structure for the authority", word: "Copied from the last dossier", chat: "None; you prompt section by section", dossiq: "Laid out for you, per substance and strength" },
   { label: "First drafts", word: "Written from scratch", chat: "Fast, but generic and unstructured", dossiq: "In the section, using the dossier’s details" },
   { label: "Facts it can’t know", word: "Gaps easy to miss", chat: "Often made up", dossiq: "Highlighted placeholders until your team fills them" },
+  { label: "Checking against guidelines", word: "Manual review against each guideline", chat: "Only what you paste in", dossiq: "Gap review against ICH and the target authority" },
+  { label: "Submission format", word: "Assembled by hand, per region", chat: "None", dossiq: "Compiled and exported in the region’s format" },
   { label: "Certificates and reports", word: "Scattered across email and drives", chat: "Pasted into a chat", dossiq: "Attached to their sections and viewed inline" },
   { label: "What’s left to do", word: "A spreadsheet, out of date", chat: "Not tracked", dossiq: "Progress and needs-attention, per dossier" },
   { label: "Product changes mid-dossier", word: "Find and fix by hand", chat: "Start the conversation again", dossiq: "See exactly which sections change before saving" },
@@ -87,13 +110,6 @@ const STEPS = [
     body: "Choose the target authority and application type, then describe the product, its drug substances and sites. Dossiq lays out every Module 1–5 section, repeating 3.2.S per substance and 3.2.P per strength.",
     points: ["Authority-specific CTD templates", "Module 1 forms prefilled from your answers", "Change details later and see exactly what changes"],
     image: { ...SCREENSHOTS.wizard, alt: "New dossier setup asking which regulatory authority you are filing with" },
-  },
-  {
-    id: "draft",
-    title: "Write inside the structure",
-    body: "Sections are folders and documents open in a focused editor, starting from boilerplate. Every gap is a highlighted placeholder until it is filled, and the Assistant drafts text you can insert where you need it.",
-    points: ["Placeholders you can’t miss", "Autosave with clear status", "Assistant: insert at the cursor or replace"],
-    image: { ...SCREENSHOTS.workspace, alt: "Drafting workspace with the CTD section tree, a cover letter and the Assistant" },
   },
   {
     id: "pdfs",
@@ -118,22 +134,6 @@ const AUTHORITIES = [
   { name: "WHO Prequalification", detail: "WHO PQ medicines", status: "Coming next" },
 ] as const;
 
-const SECURITY = [
-  { icon: "key", title: "Invite-only, Google sign-in", body: "Only people we invite can sign in, with their Google account. Dossiq never sees or stores passwords." },
-  { icon: "db", title: "Database locked down", body: "Row-level security blocks direct database access; only Dossiq’s server reads it, scoped to your organisation." },
-  { icon: "lock", title: "Private storage, short-lived links", body: "PDFs sit in private storage and are served through links that expire after an hour." },
-  { icon: "shield", title: "Safe link imports", body: "Importing a PDF from a link refuses internal network addresses, caps size and checks the file really is a PDF." },
-  { icon: "doc", title: "Confirmation before loss", body: "Changing a dossier’s details lists any sections that would lose work and requires explicit confirmation." },
-  { icon: "trash", title: "Trash before deletion", body: "Deleted dossiers go to a Trash first. Permanent deletion needs the product name typed to confirm." },
-] as const;
-
-const YOUR_DATA = [
-  { title: "Encrypted", body: "In transit over HTTPS/TLS, and at rest by the managed database and storage." },
-  { title: "Managed infrastructure", body: "Database and file storage on Supabase (AWS); application on Vercel." },
-  { title: "Your documents stay yours", body: "Download any document at any time. We never sell or mine your content." },
-  { title: "Activity recorded", body: "Uploads, imports and drafting milestones appear in your team’s activity feed." },
-] as const;
-
 const FAQ = [
   {
     q: "Who is Dossiq for?",
@@ -149,7 +149,15 @@ const FAQ = [
   },
   {
     q: "How does the AI Assistant work?",
-    a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. Today it drafts from Dossiq’s regulatory templates; guideline-grounded drafting, requirement checks, extraction from attached PDFs, cross-module consistency and regional conversion are coming soon.",
+    a: "Ask it to draft, rewrite or expand the section you are in. It writes for that section using your dossier’s details and marks anything only your team knows as a highlighted placeholder. Nothing enters the document until you insert it. It drafts from Dossiq’s regulatory templates, and the gap review then checks the result against ICH and the target authority’s guidelines.",
+  },
+  {
+    q: "Which guidelines does the gap review check against?",
+    a: "The ICH guidelines that shape a CTD dossier, such as M4 for structure, Q1A(R2) for stability, the Q3 impurity guidelines and Q6A for specifications, plus the target authority’s own requirements, starting with CDSCO. Each finding names the guideline and clause, and links to the section it applies to. The gap review is in early access.",
+  },
+  {
+    q: "Which export formats are supported?",
+    a: "Each region gets the format its authority expects: the CTD PDF set for CDSCO, and eCTD with the regional Module 1 for US FDA and EU EMA. Any section can also be exported to Word or PDF. Compile and export is in early access; tell us your target region when you request access.",
   },
   {
     q: "Will regulators accept AI-drafted content?",
@@ -161,7 +169,7 @@ const FAQ = [
   },
   {
     q: "Do we have to replace our document management or eCTD publishing tools?",
-    a: "No. Dossiq is where the dossier’s content is laid out, drafted and collected. Keep your DMS and eCTD publishing and validation tools; eCTD compilation and export from Dossiq are on our roadmap.",
+    a: "No. Dossiq is where the dossier’s content is drafted, reviewed and compiled. Keep your DMS and eCTD validation tools: export the compiled package, or any section in Word or PDF, and carry on with the tools you already use.",
   },
   {
     q: "What happens if our product changes mid-dossier?",
@@ -202,33 +210,76 @@ export default async function LandingPage() {
                 AI-native dossier platform
               </p>
               <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-[3.4rem]">
-                The AI-native way to build regulatory dossiers.
+                Draft, review and compile CTD dossiers with AI.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                Dossiq is built around AI from the first section: it lays out your CTD Modules 1–5 for the target authority, drafts each
-                document with you, and keeps every certificate and report in one place, so your experts review and approve instead of
-                starting from blank pages.
+                AI drafts the sections of every CTD module, reviews the dossier for gaps against ICH and country guidelines, and compiles
+                it in the format your target region expects. Your experts review and approve instead of starting from blank pages.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={user ? DASHBOARD_PATH : "#request-access"} className="inline-flex h-12 items-center rounded-md bg-brand px-6 font-semibold text-white transition-colors hover:bg-brand-hover">
                   {user ? "Open dashboard" : "Request access"}
                 </a>
-                <a href="#assistant" className="inline-flex h-12 items-center rounded-md bg-slate-100 px-6 font-semibold text-brand-text hover:bg-slate-200">
-                  See the AI Assistant
+                <a href="#pillars" className="inline-flex h-12 items-center rounded-md bg-slate-100 px-6 font-semibold text-brand-text hover:bg-slate-200">
+                  See how it works
                 </a>
               </div>
-              <ul className="mt-8 grid max-w-lg gap-x-6 gap-y-2.5 text-[0.9375rem] text-muted sm:grid-cols-2">
-                {["AI drafting in every section", "Authority-specific CTD templates", "Written drafts and PDFs together", "Invite-only, Google sign-in"].map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <CheckIcon />
-                    {item}
+              <ol className="mt-8 grid max-w-xl gap-3 sm:grid-cols-3">
+                {PILLARS.map((pillar, index) => (
+                  <li key={pillar.id}>
+                    <a href={`#${pillar.id}`} className="flex items-center gap-2.5 rounded-lg border border-hairline bg-white px-3 py-2.5 text-[0.9375rem] font-semibold text-ink hover:border-brand/40">
+                      <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-text">
+                        {index + 1}
+                      </span>
+                      {pillar.step}
+                    </a>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
             <div className="min-w-0 lg:pl-6">
               <HeroPreview />
             </div>
+          </div>
+        </section>
+
+        {/* Draft, review, compile */}
+        <section id="pillars" aria-labelledby="pillars-title" className="scroll-mt-16 border-t border-hairline py-24">
+          <div className={SECTION}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className={EYEBROW}>What Dossiq does</p>
+              <h2 id="pillars-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                From first draft to submission-ready
+              </h2>
+              <p className="mt-4 text-lg text-muted">Three steps, one platform, every CTD module.</p>
+            </div>
+            <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
+              {PILLARS.map((pillar, index) => (
+                <li key={pillar.id} className="flex flex-col rounded-xl border border-hairline bg-white p-7 shadow-[0_12px_32px_-20px_hsla(214,60%,25%,0.35)]">
+                  <div className="flex items-center justify-between">
+                    <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand text-white">
+                      <PillarIcon name={pillar.icon} />
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        pillar.status === "Available now" ? "bg-brand-soft text-brand-text" : "border border-hairline text-muted"
+                      }`}
+                    >
+                      {pillar.status}
+                    </span>
+                  </div>
+                  <p className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-brand-text">
+                    {index + 1} · {pillar.step}
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold tracking-tight text-ink">{pillar.title}</h3>
+                  <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-muted">{pillar.body}</p>
+                  <a href={`#${pillar.id}`} className="mt-6 text-[0.9375rem] font-semibold text-brand-text hover:underline">
+                    Learn more <span aria-hidden="true">→</span>
+                    <span className="sr-only"> about {pillar.step.toLowerCase()}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -250,17 +301,16 @@ export default async function LandingPage() {
         </section>
 
         {/* AI Assistant */}
-        <section id="assistant" aria-labelledby="assistant-title" className="scroll-mt-16 border-t border-hairline py-24">
+        <section id="draft" aria-labelledby="assistant-title" className="scroll-mt-16 border-t border-hairline py-24">
           <div className={`${SECTION} grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}>
             <div className="min-w-0">
-              <p className={EYEBROW}>AI-native by design</p>
-              <h2 id="assistant-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                AI drafts. Your experts decide.
-              </h2>
+              <PillarHeading step="1 · Draft" status="Available now" id="assistant-title">
+                AI drafts sections of every CTD module
+              </PillarHeading>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
-                AI isn’t bolted on: the Assistant sits in every section of every dossier. Ask it to draft, rewrite or expand, and it writes in
-                the structure the authority expects and marks every fact it can’t know, so your team reviews and completes rather than
-                starting from a blank page.
+                The Assistant sits in every section of Modules 1–5. Ask it to draft, rewrite or expand, and it writes in the structure the
+                authority expects and marks every fact it can’t know, so your team reviews and completes rather than starting from a blank
+                page.
               </p>
               <ul className="mt-8 grid gap-6 sm:grid-cols-2">
                 {ASSISTANT_POINTS.map((point) => (
@@ -273,13 +323,6 @@ export default async function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-sm text-muted">
-                Guideline-grounded drafting, requirement checks and extraction from your PDFs are{" "}
-                <a href="#ai-roadmap" className="font-medium text-brand-text hover:underline">
-                  coming soon
-                </a>
-                .
-              </p>
             </div>
             <div className="min-w-0 lg:pl-6">
               <AssistantPreview />
@@ -287,33 +330,41 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* AI roadmap */}
-        <section id="ai-roadmap" aria-labelledby="roadmap-title" className="scroll-mt-16 border-t border-hairline bg-canvas py-24">
-          <div className={SECTION}>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className={EYEBROW}>Coming soon</p>
-              <h2 id="roadmap-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Where Dossiq’s AI goes next
-              </h2>
-              <p className="mt-4 text-lg text-muted">
-                Because every dossier is structured section by section, the AI can reason across the whole submission, not just the
-                page you are on.
+        {/* Review */}
+        <section id="review" aria-labelledby="review-title" className="scroll-mt-16 border-t border-hairline bg-canvas py-24">
+          <div className={`${SECTION} grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}>
+            <div className="min-w-0 lg:order-2">
+              <PillarHeading step="2 · Review" status="Early access" id="review-title">
+                Find the gaps before the regulator does
+              </PillarHeading>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
+                Run a gap review on a section, a module or the whole dossier. Dossiq checks the content against ICH guidelines and the
+                target authority’s own requirements, and lists every gap with the guideline clause behind it and a link to the section to fix.
               </p>
+              <PointList points={REVIEW_POINTS} />
             </div>
-            <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-              {AI_ROADMAP.map((item, index) => (
-                <li key={item.title} className={`rounded-xl border border-hairline bg-white p-6 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}>
-                  <div className="flex items-center justify-between">
-                    <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <RoadmapIcon name={item.icon} />
-                    </span>
-                    <span className="rounded-full border border-hairline px-2 py-0.5 text-xs font-semibold text-muted">Coming soon</span>
-                  </div>
-                  <h3 className="mt-5 font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="min-w-0 lg:order-1 lg:pr-6">
+              <ReviewPreview />
+            </div>
+          </div>
+        </section>
+
+        {/* Compile */}
+        <section id="compile" aria-labelledby="compile-title" className="scroll-mt-16 border-t border-hairline py-24">
+          <div className={`${SECTION} grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}>
+            <div className="min-w-0">
+              <PillarHeading step="3 · Compile" status="Early access" id="compile-title">
+                Compile and export in each region’s format
+              </PillarHeading>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
+                When the dossier is ready, choose the target region and Dossiq assembles it the way that authority expects: the CTD PDF set
+                for CDSCO, eCTD with the regional Module 1 for US FDA and EU EMA, and Word or PDF for any section along the way.
+              </p>
+              <PointList points={COMPILE_POINTS} />
+            </div>
+            <div className="min-w-0 lg:pl-6">
+              <CompilePreview />
+            </div>
           </div>
         </section>
 
@@ -323,9 +374,9 @@ export default async function LandingPage() {
             <div className="mx-auto max-w-2xl text-center">
               <p className={EYEBROW}>Why Dossiq</p>
               <h2 id="compare-title" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Structure and AI, together
+                One platform from draft to export
               </h2>
-              <p className="mt-4 text-lg text-muted">Word files have structure but no help. Generic AI chat helps but has no structure. Dossiq has both.</p>
+              <p className="mt-4 text-lg text-muted">Word files have structure but no help. Generic AI chat helps but knows nothing of the guidelines or the submission format. Dossiq does all three steps.</p>
             </div>
             <div className="mt-12 overflow-x-auto rounded-xl border border-hairline bg-white">
               <table className="w-full min-w-[46rem] text-left text-[0.9375rem]">
@@ -440,50 +491,6 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* Security */}
-        <section id="security" aria-labelledby="security-title" className="scroll-mt-16 bg-[#0f1b2d] py-24 text-slate-300">
-          <div className={SECTION}>
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-sky-300">Security</p>
-              <h2 id="security-title" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Built for confidential submissions
-              </h2>
-              <p className="mt-4 text-lg text-slate-300">Dossier content is commercially sensitive. These are the safeguards in Dossiq today.</p>
-            </div>
-            <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {SECURITY.map((item) => (
-                <li key={item.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
-                  <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-400/15 text-sky-300">
-                    <SecurityIcon name={item.icon} />
-                  </span>
-                  <h3 className="mt-5 font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-slate-300">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.04] p-8">
-              <h3 className="font-semibold text-white">Your data</h3>
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {YOUR_DATA.map((item) => (
-                  <li key={item.title}>
-                    <p className="font-semibold text-white">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-300">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="mt-10 text-center">
-              <Link href="/security" className="font-semibold text-sky-300 hover:underline">
-                Read the security overview →
-              </Link>
-            </p>
-            <p className="mt-4 text-center text-sm text-slate-400">
-              Roles and review workflow, a tamper-evident audit trail and electronic signatures aligned with 21 CFR Part 11 and EU
-              Annex 11 are on our roadmap.
-            </p>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-canvas py-24">
           <div className="mx-auto max-w-3xl px-6">
@@ -533,11 +540,7 @@ export default async function LandingPage() {
                 ))}
               </ol>
               <p className="mt-8 text-[0.9375rem] text-muted">
-                Already invited?{" "}
-                <Link href={LOGIN_PATH} className="font-medium text-brand-text hover:underline">
-                  Sign in
-                </Link>
-                . Questions? Write to{" "}
+                Questions? Write to{" "}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-brand-text hover:underline">
                   {CONTACT_EMAIL}
                 </a>
@@ -573,37 +576,6 @@ function CheckIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function SecurityIcon({ name }: { name: (typeof SECURITY)[number]["icon"] }) {
-  const paths: Record<typeof name, React.ReactNode> = {
-    key: <path d="M15 7a4 4 0 1 1-3.9 4.9L3 20v-3h3v-3h3l2.1-2.1A4 4 0 0 1 15 7Z" />,
-    db: (
-      <>
-        <ellipse cx="12" cy="5" rx="8" ry="3" />
-        <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
-      </>
-    ),
-    lock: (
-      <>
-        <rect x="4" y="11" width="16" height="10" rx="2" />
-        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-      </>
-    ),
-    shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
-    doc: (
-      <>
-        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-        <path d="M14 3v5h5M9 13h6M9 17h4" />
-      </>
-    ),
-    trash: <path d="M3 6h18M8 6V4h8v2M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14" />,
-  };
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {paths[name]}
-    </svg>
-  );
-}
-
 function SparkleIcon() {
   return (
     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25">
@@ -612,36 +584,59 @@ function SparkleIcon() {
   );
 }
 
-function RoadmapIcon({ name }: { name: (typeof AI_ROADMAP)[number]["icon"] }) {
+function PillarHeading({ step, status, id, children }: { step: string; status: string; id: string; children: React.ReactNode }) {
+  return (
+    <>
+      <p className="flex flex-wrap items-center gap-3">
+        <span className={EYEBROW}>{step}</span>
+        <span className="rounded-full border border-hairline bg-white px-2.5 py-0.5 text-xs font-semibold text-muted">{status}</span>
+      </p>
+      <h2 id={id} className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {children}
+      </h2>
+    </>
+  );
+}
+
+function PointList({ points }: { points: readonly { title: string; body: string }[] }) {
+  return (
+    <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+      {points.map((point) => (
+        <li key={point.title}>
+          <p className="flex items-center gap-2 font-semibold text-ink">
+            <CheckIcon />
+            {point.title}
+          </p>
+          <p className="mt-1.5 pl-6 text-[0.9375rem] leading-relaxed text-muted">{point.body}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PillarIcon({ name }: { name: (typeof PILLARS)[number]["icon"] }) {
   const paths: Record<typeof name, React.ReactNode> = {
-    book: <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" />,
+    pen: (
+      <>
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </>
+    ),
     check: (
       <>
-        <path d="M9 11l3 3 8-8" />
-        <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.3-4.3M8 11l2 2 4-4" />
       </>
     ),
-    extract: (
+    package: (
       <>
-        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-        <path d="M14 3v5h5M9 13h6M9 17h3" />
-      </>
-    ),
-    link: (
-      <>
-        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
-        <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-      </>
-    ),
-    globe: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+        <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+        <path d="m3 8 9 5 9-5M12 13v8" />
       </>
     ),
   };
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       {paths[name]}
     </svg>
   );

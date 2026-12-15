@@ -33,7 +33,7 @@ export function HeroPreview() {
               { icon: "empty", title: "3.2.R.3 Comparative dissolution profile", chip: "Not started", chipClass: "bg-slate-100 text-slate-700", detail: "Module 3 · required", action: "Add PDF" },
             ].map((row) => (
               <li key={row.title} className="flex items-start gap-3 px-4 py-3">
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[0.5625rem] font-bold ${row.icon === "pdf" ? "bg-brand-soft text-brand" : row.icon === "draft" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[0.5625rem] font-bold ${row.icon === "pdf" ? "bg-brand-soft text-brand-text" : row.icon === "draft" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
                   {row.icon === "pdf" ? "PDF" : row.icon === "draft" ? "Aa" : "—"}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ export function HeroPreview() {
         </div>
       </div>
 
-      <div className="absolute -bottom-8 -left-4 w-72 rounded-xl border border-hairline bg-white p-3.5 shadow-[0_18px_40px_-12px_hsla(214,60%,25%,0.35)] sm:-left-10">
+      <div className="mt-3 rounded-xl border border-hairline bg-white p-3.5 shadow-[0_18px_40px_-12px_hsla(214,60%,25%,0.35)] sm:absolute sm:-bottom-8 sm:-left-10 sm:mt-0 sm:w-72">
         <div className="flex gap-3">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[0.6875rem] font-bold text-brand-text">PS</span>
           <div className="min-w-0">
