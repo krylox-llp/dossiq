@@ -1,0 +1,63 @@
+src/app/sitemap.ts
+  s_059cbcbd1c1dab::t_ec1d271132b30d 1-10
+src/app/(marketing)/HeroPreview.tsx
+  s_059cbcbd1c1dab::t_406577c5b9663d 51
+  s_059cbcbd1c1dab::t_3aaf7bb9e23862 36
+src/app/(marketing)/page.tsx
+  s_059cbcbd1c1dab::t_cbb2b1eb4a9546 3
+  s_059cbcbd1c1dab::t_8ced9402f12b0b 4,22
+  s_059cbcbd1c1dab::t_f8d0b7491ac1fd 543
+  s_059cbcbd1c1dab::t_9b95136388570e 7,10,51-52,54-59,62-63,65-67,70-75,79-92,98-99,152-160,172
+  s_059cbcbd1c1dab::t_895936eb1a8d57 15-18,20-21
+  s_059cbcbd1c1dab::t_ae714a3bf44ed8 213,216-217,223-224,227-235,238,246-285,304,307-309,311-313,333-342,344-366,377,379,587,589-597,601-617,619,621-622,625,627-628,631,633-634,639
+  s_059cbcbd1c1dab::t_ab5755874165ae 579,581-582
+src/app/(marketing)/MarketingChrome.tsx
+  s_059cbcbd1c1dab::t_cbb2b1eb4a9546 3
+  s_059cbcbd1c1dab::t_1befaaf97733a9 12-14
+src/app/socialMetadata.ts
+  s_059cbcbd1c1dab::t_8ced9402f12b0b 1-17
+src/app/(marketing)/CompilePreview.tsx
+  s_059cbcbd1c1dab::t_eb7ec94e939949 54
+  s_059cbcbd1c1dab::t_d355a870eca154 1-53,55-61,63-68
+  s_059cbcbd1c1dab::t_406577c5b9663d 62
+src/app/robots.ts
+  s_059cbcbd1c1dab::t_f517470273300d 2,4-6,9
+  s_059cbcbd1c1dab::t_ec1d271132b30d 1,3,7-8,10-12
+src/app/(marketing)/ReviewPreview.tsx
+  s_059cbcbd1c1dab::t_2ee4394833ca98 1-66,68-73
+  s_059cbcbd1c1dab::t_406577c5b9663d 67
+.env.example
+  s_059cbcbd1c1dab::t_ec1d271132b30d 17-20
+src/app/siteUrl.ts
+  s_059cbcbd1c1dab::t_ec1d271132b30d 1-15
+src/app/opengraph-image.tsx
+  s_059cbcbd1c1dab::t_895936eb1a8d57 22
+  s_059cbcbd1c1dab::t_f517470273300d 1-21,23-77
+src/app/(marketing)/AssistantPreview.tsx
+  s_059cbcbd1c1dab::t_406577c5b9663d 65
+src/app/layout.tsx
+  s_059cbcbd1c1dab::t_6ce8342099a4e2 26
+  s_059cbcbd1c1dab::t_895936eb1a8d57 4,17-19,21,23-24
+  s_059cbcbd1c1dab::t_8ced9402f12b0b 5,25
+src/middleware.ts
+  s_059cbcbd1c1dab::t_895936eb1a8d57 5-6
+src/app/(marketing)/security/page.tsx
+  s_059cbcbd1c1dab::t_8ced9402f12b0b 2,13
+  s_059cbcbd1c1dab::t_11593033703e1a 7-9,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9e163aa594217fb09af9a6b93f8e8feb1ad34d71",
+  "prompts": {},
+  "sessions": {
+    "s_059cbcbd1c1dab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69ea82e7-8fbc-4ec7-9b0b-b6025cb430e6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
