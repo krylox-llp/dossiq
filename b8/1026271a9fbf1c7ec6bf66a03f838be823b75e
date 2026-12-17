@@ -1,0 +1,14 @@
+next.config.ts
+  h_aaadf2e6c798e3 4-82,90-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b81026271a9fbf1c7ec6bf66a03f838be823b75e",
+  "prompts": {},
+  "humans": {
+    "h_aaadf2e6c798e3": {
+      "author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
