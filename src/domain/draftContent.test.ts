@@ -28,14 +28,35 @@ describe("parseBoilerplate", () => {
     });
   });
 
-  it("splits paragraphs on blank lines, joins wrapped lines and reads headings", () => {
+  it("splits paragraphs on blank lines, keeps the line breaks a human wrote and reads headings", () => {
     const content = parseBoilerplate("# Description\nWhite tablets\ndebossed.\n\n## Detail\n[x]");
     expect(content.content).toEqual([
       { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Description" }] },
-      { type: "paragraph", content: [{ type: "text", text: "White tablets debossed." }] },
+      {
+        type: "paragraph",
+        content: [{ type: "text", text: "White tablets" }, { type: "hardBreak" }, { type: "text", text: "debossed." }],
+      },
       { type: "heading", attrs: { level: 3 }, content: [{ type: "text", text: "Detail" }] },
       { type: "paragraph", content: [{ type: "placeholder", attrs: { label: "x" } }] },
     ]);
+  });
+
+  it("keeps an address block's lines in one paragraph, separated by hard breaks", () => {
+    expect(parseBoilerplate("Acme Pharma Pvt Ltd\nPlot 12, Industrial Area\nHyderabad 500032")).toEqual({
+      type: "doc",
+      content: [
+        {
+          type: "paragraph",
+          content: [
+            { type: "text", text: "Acme Pharma Pvt Ltd" },
+            { type: "hardBreak" },
+            { type: "text", text: "Plot 12, Industrial Area" },
+            { type: "hardBreak" },
+            { type: "text", text: "Hyderabad 500032" },
+          ],
+        },
+      ],
+    });
   });
 
   it("returns an empty Draft for blank boilerplate", () => {
@@ -44,6 +65,14 @@ describe("parseBoilerplate", () => {
 
   it("lists Placeholders in document order", () => {
     expect(listPlaceholders(parseBoilerplate("# [a]\n\nText [b] and [c]"))).toEqual(["a", "b", "c"]);
+  });
+
+  it("lists every Placeholder on every line of a hard-broken paragraph", () => {
+    expect(listPlaceholders(parseBoilerplate("Yours faithfully,\n[Name of authorised signatory]\n[Designation] — [applicant name]"))).toEqual([
+      "Name of authorised signatory",
+      "Designation",
+      "applicant name",
+    ]);
   });
 });
 

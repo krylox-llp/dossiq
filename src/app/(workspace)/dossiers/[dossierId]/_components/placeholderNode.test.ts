@@ -23,6 +23,17 @@ describe("PlaceholderNode in the editor", () => {
     editor.destroy();
   });
 
+  it("keeps hard breaks and every placeholder label in a multi-line paragraph", () => {
+    const editor = editorWith(parseBoilerplate("Yours faithfully,\n[Name of authorised signatory]\n[Designation]"));
+    const json = JSON.stringify(editor.getJSON());
+    expect(json).toContain('"type":"hardBreak"');
+    expect(json.match(/"type":"placeholder"[^}]*}/g)).toEqual([
+      '"type":"placeholder","attrs":{"label":"Name of authorised signatory"}',
+      '"type":"placeholder","attrs":{"label":"Designation"}',
+    ]);
+    editor.destroy();
+  });
+
   it("builds node attrs without a prototype, which server-action serialisation drops (so content is sent as a JSON string)", () => {
     const editor = editorWith(parseBoilerplate("# Heading\n\nDear [applicant name]."));
     const json = editor.getJSON() as { content: { attrs?: object; content?: { attrs?: object }[] }[] };
