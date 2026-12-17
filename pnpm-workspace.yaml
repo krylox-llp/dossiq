@@ -1,2 +1,9 @@
 packages:
   - "."
+
+# Build scripts these packages need (esbuild for the test/build toolchain,
+# sharp for Next.js image optimisation). pnpm 12 fails `--frozen-lockfile`
+# with ERR_PNPM_IGNORED_BUILDS unless every script is allowed or denied here.
+allowBuilds:
+  esbuild: true
+  sharp: true
