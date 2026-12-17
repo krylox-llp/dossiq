@@ -11,7 +11,7 @@ import type {
   TrashedDossier,
 } from "@/application/ports";
 import type { DocumentStatus } from "@/domain/documentStatus";
-import { EMPTY_DRAFT_CONTENT, type EditorDocument } from "@/domain/draftContent";
+import { countPlaceholders, EMPTY_DRAFT_CONTENT, type EditorDocument } from "@/domain/draftContent";
 import type { CtdModule } from "@/domain/dashboard/model";
 import type { Workspace } from "@/domain/workspace/workspace";
 import type { Database } from "./client";
@@ -83,6 +83,7 @@ export class DrizzleDossierRepository implements DossierRepository {
                   title: document.title,
                   status: document.status,
                   content: document.content,
+                  unresolvedPlaceholders: countPlaceholders(document.content),
                 },
               ]
             : [],
@@ -376,7 +377,16 @@ export class DrizzleDossierRepository implements DossierRepository {
       for (let i = 0; i < sectionRows.length; i += INSERT_BATCH) await tx.insert(sections).values(sectionRows.slice(i, i + INSERT_BATCH));
       const documentRows = added.flatMap((section) =>
         section.draft
-          ? [{ dossierId, sectionId: section.id, title: section.draft.title, status: section.draft.status, content: section.draft.content }]
+          ? [
+              {
+                dossierId,
+                sectionId: section.id,
+                title: section.draft.title,
+                status: section.draft.status,
+                content: section.draft.content,
+                unresolvedPlaceholders: countPlaceholders(section.draft.content),
+              },
+            ]
           : [],
       );
       for (let i = 0; i < documentRows.length; i += INSERT_BATCH) await tx.insert(documents).values(documentRows.slice(i, i + INSERT_BATCH));
@@ -402,12 +412,15 @@ export class DrizzleDossierRepository implements DossierRepository {
         const values = sql.join(
           refreshes
             .slice(i, i + INSERT_BATCH)
-            .map(({ documentId, draft }) => sql`(${documentId}::uuid, ${draft.title}, ${JSON.stringify(draft.content)}::jsonb, ${draft.status})`),
+            .map(
+              ({ documentId, draft }) =>
+                sql`(${documentId}::uuid, ${draft.title}, ${JSON.stringify(draft.content)}::jsonb, ${draft.status}, ${countPlaceholders(draft.content)}::int)`,
+            ),
           sql`, `,
         );
         await tx.execute(sql`update ${documents} as d
-          set title = v.title, content = v.content, status = v.status
-          from (values ${values}) as v(id, title, content, status)
+          set title = v.title, content = v.content, status = v.status, unresolved_placeholders = v.placeholders
+          from (values ${values}) as v(id, title, content, status, placeholders)
           where d.id = v.id and d.dossier_id = ${dossierId} and d.updated_by is null and d.source = 'draft'`);
       }
     });
