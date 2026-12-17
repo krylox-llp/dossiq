@@ -1,0 +1,18 @@
+src/infrastructure/auth/routeAccess.test.ts
+  h_aaadf2e6c798e3 1-44
+src/infrastructure/auth/routeAccess.ts
+  h_aaadf2e6c798e3 1-37
+src/middleware.ts
+  h_aaadf2e6c798e3 2,11-13,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0d7909ebbdec5d3582a6ef70031c35724b5cbf6f",
+  "prompts": {},
+  "humans": {
+    "h_aaadf2e6c798e3": {
+      "author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
