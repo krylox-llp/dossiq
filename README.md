@@ -21,6 +21,13 @@ pnpm dev                     # http://localhost:3000 → Continue with Google
 
 Checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
 
+A database that predates the stored placeholder count holds 0 for every
+Document, so dashboards under-report blanks. `DATABASE_URL=… pnpm
+db:backfill-placeholders` prints each Document whose stored count differs from
+its Draft content (id, dossier, old → new, delta); add `--apply` to write. It
+changes only `unresolved_placeholders` — `updated_at` and `updated_by` stay, so
+no phantom user edit appears — and re-running it is safe and updates nothing.
+
 > Next.js never overrides variables already set in your shell, so don't export
 > `NEXT_PUBLIC_SUPABASE_*` in your shell profile.
 
