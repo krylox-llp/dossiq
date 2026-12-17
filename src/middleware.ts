@@ -1,15 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { routeAccess } from "@/infrastructure/auth/routeAccess";
 import { createSupabaseAuthClient, signedInUser } from "@/infrastructure/auth/supabaseAuthClient";
 
 const LOGIN_PATH = "/login";
-/** The marketing pages, their crawler and social-preview files, and the sign-in flow are open to everyone. */
-const PUBLIC_PATHS = new Set(["/", "/security", "/robots.txt", "/sitemap.xml", "/opengraph-image", LOGIN_PATH, "/auth/callback"]);
 
 /**
  * 1. Refreshes the Supabase Auth session on every request, writing renewed
  *    cookies to both the forwarded request (so this render sees them) and the
  *    response (so the browser keeps them).
- * 2. Everything except the login flow requires a signed-in user.
+ * 2. Routes that exist and read dossier data require a signed-in user; every
+ *    other path is left to Next.js, so a URL no route matches renders the
+ *    not-found page instead of bouncing to /login.
  */
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -24,7 +25,7 @@ export async function middleware(request: NextRequest) {
 
   const user = await signedInUser(supabase);
   const { pathname, search } = request.nextUrl;
-  if (user || PUBLIC_PATHS.has(pathname)) return response;
+  if (user || routeAccess(pathname) !== "session") return response;
 
   const url = request.nextUrl.clone();
   url.pathname = LOGIN_PATH;
