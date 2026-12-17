@@ -14,7 +14,12 @@ export interface PlaceholderNode {
   readonly attrs: { readonly label: string };
 }
 
-export type InlineNode = TextNode | PlaceholderNode;
+/** A line break a human wrote; the editor renders it as `<br>` inside the paragraph. */
+export interface HardBreakNode {
+  readonly type: "hardBreak";
+}
+
+export type InlineNode = TextNode | PlaceholderNode | HardBreakNode;
 
 export interface ParagraphNode {
   readonly type: "paragraph";
@@ -51,18 +56,26 @@ function parseInline(line: string): InlineNode[] {
   return nodes;
 }
 
-function block(type: "paragraph" | "heading", text: string, level?: 2 | 3): BlockNode {
+function paragraph(lines: readonly string[]): ParagraphNode {
+  const content: InlineNode[] = [];
+  lines.forEach((line, index) => {
+    if (index > 0) content.push({ type: "hardBreak" });
+    content.push(...parseInline(line));
+  });
+  return content.length > 0 ? { type: "paragraph", content } : { type: "paragraph" };
+}
+
+function heading(level: 2 | 3, text: string): HeadingNode {
   const inline = parseInline(text);
-  const content = inline.length > 0 ? { content: inline } : {};
-  return type === "heading"
-    ? { type: "heading", attrs: { level: level ?? 2 }, ...content }
-    : { type: "paragraph", ...content };
+  return inline.length > 0 ? { type: "heading", attrs: { level }, content: inline } : { type: "heading", attrs: { level } };
 }
 
 /**
  * Parses boilerplate written as plain text into Draft content.
  *
- * - Blank lines separate paragraphs; consecutive lines join with a space.
+ * - Blank lines separate paragraphs; the line breaks a human wrote inside a
+ *   paragraph stay, as hard breaks (addresses and signature blocks keep their
+ *   lines).
  * - `# Title` is a level-2 heading, `## Title` a level-3 heading.
  * - `[label]` becomes a Placeholder.
  */
@@ -71,7 +84,7 @@ export function parseBoilerplate(boilerplate: string): DraftContent {
   let pending: string[] = [];
 
   const flushParagraph = () => {
-    if (pending.length > 0) blocks.push(block("paragraph", pending.join(" ")));
+    if (pending.length > 0) blocks.push(paragraph(pending));
     pending = [];
   };
 
@@ -81,10 +94,10 @@ export function parseBoilerplate(boilerplate: string): DraftContent {
       flushParagraph();
     } else if (line.startsWith("## ")) {
       flushParagraph();
-      blocks.push(block("heading", line.slice(3).trim(), 3));
+      blocks.push(heading(3, line.slice(3).trim()));
     } else if (line.startsWith("# ")) {
       flushParagraph();
-      blocks.push(block("heading", line.slice(2).trim(), 2));
+      blocks.push(heading(2, line.slice(2).trim()));
     } else {
       pending.push(line);
     }
