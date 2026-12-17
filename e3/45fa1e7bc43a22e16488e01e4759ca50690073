@@ -1,0 +1,14 @@
+.github/workflows/ci.yml
+  h_aaadf2e6c798e3 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e345fa1e7bc43a22e16488e01e4759ca50690073",
+  "prompts": {},
+  "humans": {
+    "h_aaadf2e6c798e3": {
+      "author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
