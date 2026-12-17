@@ -1,0 +1,18 @@
+src/app/(workspace)/dossiers/[dossierId]/_components/placeholderNode.test.ts
+  h_aaadf2e6c798e3 26-36
+src/domain/draftContent.test.ts
+  h_aaadf2e6c798e3 31,35-38,44-61,69-76
+src/domain/draftContent.ts
+  h_aaadf2e6c798e3 17-22,59-68,70,76-78,87,97,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb4b619900534bf36aba53df0bec174cff40550e",
+  "prompts": {},
+  "humans": {
+    "h_aaadf2e6c798e3": {
+      "author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
