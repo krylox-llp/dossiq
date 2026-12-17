@@ -1,0 +1,14 @@
+pnpm-workspace.yaml
+  h_aaadf2e6c798e3 3-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45bba9c8c6000dfc2e6b1af744df07b6db7b9707",
+  "prompts": {},
+  "humans": {
+    "h_aaadf2e6c798e3": {
+      "author": "Jagadeesh J <jagadeesh@krylox.ai>"
+    }
+  }
+}
